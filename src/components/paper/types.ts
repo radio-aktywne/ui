@@ -1,4 +1,5 @@
 import type {
+  MantineColor,
   PaperProps as MantinePaperProps,
   MantineShadowsValues,
   PolymorphicComponentProps,
@@ -10,7 +11,7 @@ export type BasePaperInput = Omit<MantinePaperProps, "shadow"> & {
   center?: boolean;
 
   /** Color of the shadow */
-  shadowColor?: "blue" | "green" | "primary" | "red" | "yellow";
+  shadowColor?: MantineColor;
 
   /** Size of the shadow */
   shadowSize?: keyof MantineShadowsValues;

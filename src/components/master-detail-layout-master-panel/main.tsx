@@ -17,7 +17,7 @@ export function MasterDetailLayoutMasterPanel<C extends ElementType = "div">({
   children,
   fluid,
   h = "100%",
-  shadowColor = "green",
+  shadowColor = "ra-green",
   size = "sm",
   span = 4,
   ...input

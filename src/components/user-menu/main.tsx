@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  getThemeColor,
   ActionIcon as MantineActionIcon,
   Box as MantineBox,
   Text as MantineText,
@@ -16,7 +17,7 @@ import { ListItem } from "../list-item";
 
 /** User menu */
 export function UserMenu({
-  color = "primary",
+  color,
   items,
   shadow = "sm",
   size = "lg",
@@ -25,20 +26,7 @@ export function UserMenu({
 }: UserMenuInput) {
   const theme = useMantineTheme();
 
-  const rawColor = (() => {
-    switch (color) {
-      case "blue":
-        return "var(--mantine-color-ra-blue-filled)";
-      case "green":
-        return "var(--mantine-color-ra-green-filled)";
-      case "primary":
-        return "var(--mantine-primary-color-filled)";
-      case "red":
-        return "var(--mantine-color-ra-red-filled)";
-      case "yellow":
-        return "var(--mantine-color-ra-yellow-filled)";
-    }
-  })();
+  const rawColor = getThemeColor(color, theme);
 
   return (
     <FloatingMenu position="top-right" {...input}>
@@ -72,22 +60,9 @@ export function UserMenu({
           {items.map((item, index) => {
             const Icon = item.icon;
 
-            const rawItemColor = (() => {
-              switch (item.color) {
-                case "blue":
-                  return "var(--mantine-color-ra-blue-text)";
-                case "green":
-                  return "var(--mantine-color-ra-green-text)";
-                case "primary":
-                  return "var(--mantine-primary-color-text)";
-                case "red":
-                  return "var(--mantine-color-ra-red-text)";
-                case undefined:
-                  return "var(--mantine-color-text)";
-                case "yellow":
-                  return "var(--mantine-color-ra-yellow-text)";
-              }
-            })();
+            const rawItemColor = item.color
+              ? getThemeColor(item.color, theme)
+              : "var(--mantine-color-text)";
 
             return (
               <MantineBox component="a" href={item.url} key={index} td="none">

@@ -42,6 +42,45 @@ export const constants = {
         "#25785c",
       ],
 
+      "ra-orange": [
+        "#fff0e5",
+        "#f8e1d0",
+        "#f1d2ba",
+        "#eac2a4",
+        "#e2b38f",
+        "#dba47a",
+        "#d49564",
+        "#bd804f",
+        "#a76b39",
+        "#905624",
+      ],
+
+      "ra-pink": [
+        "#ffeef5",
+        "#f8dde8",
+        "#f0ccdb",
+        "#e8bace",
+        "#e1a9c2",
+        "#da98b5",
+        "#d287a8",
+        "#bb7293",
+        "#a55e7e",
+        "#8e4969",
+      ],
+
+      "ra-purple": [
+        "#f7f0ff",
+        "#e8ddf4",
+        "#d8c9e9",
+        "#c8b6de",
+        "#b9a3d3",
+        "#aa8fc8",
+        "#9a7cbd",
+        "#8668a7",
+        "#715491",
+        "#5d407b",
+      ],
+
       "ra-red": [
         "#ffeae9",
         "#fbd2d1",
@@ -53,19 +92,6 @@ export const constants = {
         "#cf3e3f",
         "#b72127",
         "#9e050f",
-      ],
-
-      "ra-yellow": [
-        "#fffee1",
-        "#fffdcb",
-        "#fffbb4",
-        "#fffa9e",
-        "#fff887",
-        "#fff771",
-        "#fff55a",
-        "#e4da3c",
-        "#c8be1e",
-        "#ada300",
       ],
     },
 

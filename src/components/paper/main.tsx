@@ -2,6 +2,7 @@
 
 import {
   createPolymorphicComponent,
+  getThemeColor,
   Paper as MantinePaper,
   useMantineTheme,
 } from "@mantine/core";
@@ -16,7 +17,7 @@ export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
   function Paper({
     center = true,
     className,
-    shadowColor = "primary",
+    shadowColor,
     shadowSize = "md",
     style,
     ...input
@@ -28,20 +29,7 @@ export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
         className={clsx(center && classes.center, className)}
         shadow={shadowSize}
         style={{
-          "--mantine-color-shadow": (() => {
-            switch (shadowColor) {
-              case "blue":
-                return "var(--mantine-color-ra-blue-filled)";
-              case "green":
-                return "var(--mantine-color-ra-green-filled)";
-              case "primary":
-                return "var(--mantine-primary-color-filled)";
-              case "red":
-                return "var(--mantine-color-ra-red-filled)";
-              case "yellow":
-                return "var(--mantine-color-ra-yellow-filled)";
-            }
-          })(),
+          "--mantine-color-shadow": getThemeColor(shadowColor, theme),
           ...Object.fromEntries(
             Object.entries(theme.shadows).map(([key, value]) => [
               `--mantine-shadow-${key}`,

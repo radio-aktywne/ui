@@ -13,7 +13,7 @@ import { Paper } from "../paper";
 export function MasterDetailLayoutDetailPanel<C extends ElementType = "div">({
   children,
   h = "100%",
-  shadowColor = "blue",
+  shadowColor = "ra-blue",
   span = 8,
   ...input
 }: MasterDetailLayoutDetailPanelInput<C>) {
