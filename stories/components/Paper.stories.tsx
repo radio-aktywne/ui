@@ -2,20 +2,19 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Box, Container, Text } from "@mantine/core";
 
-import { Paper } from "../../src";
+import { constants, Paper } from "../../src";
 
 const meta = {
   args: {
     children: <Text>Content</Text>,
     h: "100%",
+    p: "md",
     w: "100%",
   },
   argTypes: {
-    center: {
-      control: "boolean",
-    },
     shadowColor: {
-      control: "radio",
+      control: "select",
+      options: Object.keys(constants.theme.colors),
     },
     shadowSize: {
       control: "radio",
@@ -25,7 +24,7 @@ const meta = {
   component: Paper,
   parameters: {
     controls: {
-      include: ["center", "shadowColor", "shadowSize"],
+      include: ["shadowColor", "shadowSize"],
     },
     preview: {
       layout: false,
