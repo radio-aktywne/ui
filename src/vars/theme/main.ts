@@ -22,6 +22,7 @@ import {
   rem,
   Slider,
   Switch,
+  Text,
   ThemeIcon,
   Title,
 } from "@mantine/core";
@@ -40,6 +41,8 @@ import radioClasses from "./Radio.module.css";
 import radioIndicatorClasses from "./RadioIndicator.module.css";
 import sliderClasses from "./Slider.module.css";
 import switchClasses from "./Switch.module.css";
+import textClasses from "./Text.module.css";
+import titleClasses from "./Title.module.css";
 
 export const theme = createTheme({
   autoContrast: constants.theme.autoContrast,
@@ -202,6 +205,12 @@ export const theme = createTheme({
       },
     }),
 
+    Text: Text.extend({
+      classNames: {
+        root: textClasses.root,
+      },
+    }),
+
     ThemeIcon: ThemeIcon.extend({
       defaultProps: {
         variant: "default",
@@ -209,8 +218,8 @@ export const theme = createTheme({
     }),
 
     Title: Title.extend({
-      defaultProps: {
-        c: "var(--mantine-primary-color-filled)",
+      classNames: {
+        root: titleClasses.root,
       },
     }),
   },
@@ -220,6 +229,9 @@ export const theme = createTheme({
   defaultRadius: constants.theme.defaultRadius,
   fontFamily: constants.theme.fontFamily,
   fontFamilyMonospace: constants.theme.fontFamilyMonospace,
+  fontSizes: constants.theme.fontSizes,
+  headings: constants.theme.headings,
+  lineHeights: constants.theme.lineHeights,
   luminanceThreshold: constants.theme.luminanceThreshold,
   other: constants.theme.other,
   primaryColor: constants.theme.primaryColor,

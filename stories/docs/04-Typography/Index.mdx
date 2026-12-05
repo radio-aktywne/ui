@@ -7,9 +7,19 @@ import * as Title from "./Title.stories";
 
 # Typography
 
-Below you can see the all the typography styles that we use in our theme.
+Roboto, with Roboto Mono for code and data.
+Text takes its color from the color scheme.
+
+## Title
+
+Titles are heavy and uppercase. Pick the order for the document structure and the size for the look.
+
+<Canvas of={Title.Orders} />
 
 ## Text
+
+Running text uses the regular weight, titles of items use bold.
+`lg` has a looser line height for reading.
 
 ### Sizes
 
@@ -19,8 +29,8 @@ Below you can see the all the typography styles that we use in our theme.
 
 <Canvas of={Text.Weights} />
 
-## Title
+### Meta
 
-### Orders
+The `meta` variant is a small uppercase label: dates, counts, column headers.
 
-<Canvas of={Title.Orders} />
+<Canvas of={Text.Meta} />
