@@ -1,8 +1,9 @@
 @layer radio-aktywne {
   .corner {
+    background-color: var(--mantine-color-body);
     left: 0;
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 3;
   }
 }

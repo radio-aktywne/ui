@@ -1,5 +1,6 @@
 import type {
   BoxComponentProps as MantineBoxComponentProps,
+  MantineColor,
   PolymorphicComponentProps,
 } from "@mantine/core";
 import type { Dayjs } from "dayjs";
@@ -7,7 +8,7 @@ import type { ElementType, PropsWithoutRef } from "react";
 
 export type BaseCalendarItemInput = MantineBoxComponentProps & {
   /** Color of the calendar item */
-  color?: string;
+  color?: MantineColor;
 
   /** Any date within the week currently being displayed */
   current: Dayjs;
