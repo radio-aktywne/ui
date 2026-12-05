@@ -22,8 +22,10 @@ const meta = {
 
     return (
       <Calendar {...input} current={now} now={now}>
-        <Calendar.Item current={now} end={now.add(1, "hour")} start={now}>
-          <Text>Event</Text>
+        <Calendar.Item current={now} end={now.add(3, "hour")} start={now}>
+          <Text fw={700} size="sm">
+            Event
+          </Text>
         </Calendar.Item>
       </Calendar>
     );

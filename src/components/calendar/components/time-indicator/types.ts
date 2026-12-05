@@ -1,14 +1,15 @@
 import type {
-  DividerProps as MantineDividerProps,
+  BoxComponentProps as MantineBoxComponentProps,
+  MantineColor,
   PolymorphicComponentProps,
 } from "@mantine/core";
 import type { Dayjs } from "dayjs";
 import type { ElementType } from "react";
 
-export type BaseTimeIndicatorInput = Omit<
-  MantineDividerProps,
-  "orientation"
-> & {
+export type BaseTimeIndicatorInput = MantineBoxComponentProps & {
+  /** Color of the indicator */
+  color?: MantineColor;
+
   /** Any date within the week currently being displayed */
   current: Dayjs;
 

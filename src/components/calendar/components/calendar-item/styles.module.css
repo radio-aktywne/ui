@@ -1,23 +1,26 @@
 @layer radio-aktywne {
   .item {
-    align-items: safe center;
-    background-color: var(--mantine-color-body);
-    border-left: 0.2em solid var(--border-color);
-    color: var(--mantine-color-text);
+    background-color: var(--item-color);
+    color: var(--item-text);
     display: flex;
     flex-direction: column;
     grid-column: calc(var(--day) + 1) / calc(var(--day) + 2);
     grid-row: calc(var(--start-hour) + 2) / calc(var(--start-hour) + 3);
     height: calc(
       (var(--end-hour) - var(--start-hour)) * 100% +
-        (var(--end-minute) - var(--start-minute)) / 60 * 100%
+        (var(--end-minute) - var(--start-minute)) / 60 * 100% - 0.25rem
     );
-    justify-content: safe center;
+    left: 0.125rem;
     overflow: hidden;
-    padding-left: 0.3em;
-    padding-right: 0.5em;
+    padding: calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-xs);
     position: absolute;
-    top: calc(var(--start-minute) / 60 * 100%);
-    width: 90%;
+    right: 0.125rem;
+    top: calc(var(--start-minute) / 60 * 100% + 0.125rem);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) > .item,
+  .item:is(a, button):is(:hover, :focus-visible) {
+    outline: 0.125rem solid var(--mantine-color-text);
+    outline-offset: -0.125rem;
   }
 }

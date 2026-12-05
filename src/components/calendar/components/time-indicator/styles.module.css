@@ -1,9 +1,28 @@
 @layer radio-aktywne {
   .indicator {
-    grid-column: 2 / -1;
+    background-color: var(--indicator-color);
+    box-shadow: 0 0 0 0.0625rem var(--mantine-color-body);
+    grid-column: calc(var(--day) + 1) / calc(var(--day) + 2);
     grid-row: calc(var(--hour) + 2) / calc(var(--hour) + 3);
+    height: 0.125rem;
+    left: 0;
+    pointer-events: none;
     position: absolute;
+    right: 0;
     top: calc(var(--minute) / 60 * 100%);
-    width: 100%;
+    transform: translateY(-50%);
+    z-index: 1;
+
+    &::before {
+      background-color: var(--indicator-color);
+      box-shadow: 0 0 0 0.0625rem var(--mantine-color-body);
+      content: "";
+      height: 0.5rem;
+      left: -0.25rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.5rem;
+    }
   }
 }

@@ -2,7 +2,9 @@
 
 import {
   createPolymorphicComponent,
-  Divider as MantineDivider,
+  getThemeColor,
+  Box as MantineBox,
+  useMantineTheme,
 } from "@mantine/core";
 import clsx from "clsx";
 
@@ -23,6 +25,8 @@ export const TimeIndicator = createPolymorphicComponent<
   time,
   ...input
 }: TimeIndicatorInput) {
+  const theme = useMantineTheme();
+
   const localCurrent = dayjs(current).local();
   const localTime = dayjs(time).local();
 
@@ -32,12 +36,13 @@ export const TimeIndicator = createPolymorphicComponent<
   if (!localTime.isBetween(weekStart, weekEnd, null, "[)")) return null;
 
   return (
-    <MantineDivider
+    <MantineBox
       className={clsx(classes.indicator, className)}
-      color={color}
       style={{
         ...style,
+        "--day": localTime.weekday() + 1,
         "--hour": localTime.hour(),
+        "--indicator-color": getThemeColor(color, theme),
         "--minute": localTime.minute(),
       }}
       {...input}

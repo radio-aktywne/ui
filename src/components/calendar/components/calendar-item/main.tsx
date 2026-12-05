@@ -2,8 +2,9 @@
 
 import {
   createPolymorphicComponent,
+  getContrastColor,
+  getThemeColor,
   Box as MantineBox,
-  parseThemeColor,
   useMantineTheme,
 } from "@mantine/core";
 import clsx from "clsx";
@@ -29,13 +30,12 @@ export const CalendarItem = createPolymorphicComponent<
 }: CalendarItemInput) {
   const theme = useMantineTheme();
 
-  const parsedColor = parseThemeColor({
+  const resolvedColor = getThemeColor(color, theme);
+  const textColor = getContrastColor({
+    autoContrast: true,
     color: color ?? theme.primaryColor,
     theme: theme,
   });
-  const resolvedColor = parsedColor.isThemeColor
-    ? `var(${parsedColor.variable})`
-    : parsedColor.value;
 
   const localCurrent = dayjs(current).local();
   const localEnd = dayjs(end).local();
@@ -57,7 +57,6 @@ export const CalendarItem = createPolymorphicComponent<
       key={i}
       style={{
         ...style,
-        "--border-color": resolvedColor,
         "--day": part.start.weekday() + 1,
         "--end-hour":
           part.end.isSame(part.end.startOf("day")) &&
@@ -65,6 +64,8 @@ export const CalendarItem = createPolymorphicComponent<
             ? 24
             : part.end.hour(),
         "--end-minute": part.end.minute(),
+        "--item-color": resolvedColor,
+        "--item-text": textColor,
         "--start-hour": part.start.hour(),
         "--start-minute": part.start.minute(),
       }}

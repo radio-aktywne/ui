@@ -1,39 +1,28 @@
 @layer radio-aktywne {
   .cell {
+    border-left: 0.0625rem solid var(--mantine-color-default-border);
+    border-top: 0.0625rem solid var(--mantine-color-default-border);
     position: relative;
   }
 
-  .cell-even {
-    background-color: var(--mantine-color-default-hover);
-  }
-
-  .cell-odd {
-    background-color: var(--mantine-color-default);
-  }
-
   .columns-header {
-    align-items: center;
-    background-color: var(--mantine-color-body);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0.5em;
+    border-bottom: 0.0625rem solid var(--mantine-color-default-border);
+    padding: 0 var(--mantine-spacing-xs) var(--mantine-spacing-xs);
   }
 
-  .corner {
-    background-color: var(--mantine-color-body);
-  }
-
-  .grid {
-    background-color: var(--mantine-color-body);
+  .first-row {
+    border-top: none;
   }
 
   .rows-header {
-    align-items: center;
-    background-color: var(--mantine-color-body);
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    padding: 1em 0.5em;
+    padding-right: var(--mantine-spacing-xs);
+  }
+
+  .today {
+    border-bottom: 0.125rem solid var(--mantine-color-text);
+
+    & > * {
+      color: var(--mantine-color-text);
+    }
   }
 }
