@@ -1,4 +1,4 @@
-import type { MantineShadow, MantineSize } from "@mantine/core";
+import type { MantineColor, MantineShadow, MantineSize } from "@mantine/core";
 import type { IconType } from "react-icons";
 
 import type { FloatingMenuInput } from "../floating-menu";
@@ -10,7 +10,7 @@ type User = {
 
 type Item = {
   /** Color of the item */
-  color?: "blue" | "green" | "primary" | "red" | "yellow";
+  color?: MantineColor;
 
   /** Icon to display */
   icon: IconType;
@@ -27,7 +27,7 @@ export type UserMenuInput = Omit<
   "children" | "position" | "shadow"
 > & {
   /** Color of the menu button */
-  color?: "blue" | "green" | "primary" | "red" | "yellow";
+  color?: MantineColor;
 
   /** Items in the menu */
   items: Item[];

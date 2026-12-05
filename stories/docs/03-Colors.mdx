@@ -6,12 +6,13 @@ import { theme } from "../../src";
 
 # Colors
 
-Below you can see the full color palette that we use in our theme.
-
----
-
 <ColorPalette>
   {Object.entries(theme.colors).map(([name, colors]) => (
-    <ColorItem colors={colors} key={name} title={name} />
+    <ColorItem
+      colors={colors}
+      key={name}
+      subtitle={name === theme.primaryColor ? "Primary" : undefined}
+      title={name}
+    />
   ))}
 </ColorPalette>

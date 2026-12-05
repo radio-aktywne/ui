@@ -18,7 +18,7 @@ const meta = {
         url: "https://example.com/account",
       },
       {
-        color: "red",
+        color: "ra-red",
         icon: MdLogout,
         label: "Logout",
         url: "https://example.com/logout",
