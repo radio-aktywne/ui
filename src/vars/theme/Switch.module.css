@@ -1,9 +1,11 @@
 @layer radio-aktywne {
+  .thumb {
+    --switch-thumb-bg-disabled: var(--mantine-color-white);
+
+    border: none;
+  }
+
   .track {
     border: none;
-
-    input:not(:checked, :disabled) + & {
-      background-color: var(--mantine-color-default);
-    }
   }
 }

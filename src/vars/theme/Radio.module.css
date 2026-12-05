@@ -1,8 +1,10 @@
 @layer radio-aktywne {
   .icon {
-    margin: auto;
-    transform: none;
-    width: 60%;
+    background-color: currentcolor;
+
+    & > * {
+      display: none;
+    }
   }
 
   .radio {

@@ -6,4 +6,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  .label {
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: calc(0.5 * var(--mantine-spacing-xs));
+    text-transform: uppercase;
+  }
 }

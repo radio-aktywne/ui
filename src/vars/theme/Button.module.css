@@ -1,0 +1,13 @@
+@layer radio-aktywne {
+  .label {
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .root:focus-visible {
+    background-color: var(--button-hover, var(--button-bg));
+    color: var(--button-hover-color, var(--button-color));
+  }
+}
