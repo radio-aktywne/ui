@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
-import { DEFAULT_THEME, Text } from "@mantine/core";
+import { Text } from "@mantine/core";
 
-import { theme } from "../../../src";
 import { Variants } from "../../utils/Variants";
 
 const meta = {
@@ -40,10 +39,10 @@ export const Sizes = {
           whiteSpace: "nowrap",
         },
       }}
-      values={Object.keys({
-        ...DEFAULT_THEME.fontSizes,
-        ...theme.fontSizes,
-      }).map((size) => ({ label: size, value: size }))}
+      values={(["xs", "sm", "md", "lg", "xl"] as const).map((size) => ({
+        label: size,
+        value: size,
+      }))}
     />
   ),
 } satisfies Story;
@@ -63,9 +62,27 @@ export const Weights = {
           whiteSpace: "nowrap",
         },
       }}
-      values={([100, 200, 300, 400, 500, 600, 700, 800, 900] as const).map(
-        (weight) => ({ label: weight.toString(), value: weight }),
-      )}
+      values={([400, 700] as const).map((weight) => ({
+        label: weight.toString(),
+        value: weight,
+      }))}
+    />
+  ),
+} satisfies Story;
+
+export const Meta = {
+  args: {
+    variant: "meta",
+  },
+  render: (input) => (
+    <Text
+      {...input}
+      style={{
+        overflow: "hidden",
+        textAlign: "start",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      }}
     />
   ),
 } satisfies Story;

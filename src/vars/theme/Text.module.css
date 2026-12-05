@@ -1,0 +1,10 @@
+@layer radio-aktywne {
+  .root[data-variant="meta"] {
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: var(--mantine-line-height-xs);
+    text-transform: uppercase;
+  }
+}

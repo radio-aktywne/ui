@@ -120,6 +120,37 @@ export const constants = {
     defaultRadius: 0,
     fontFamily: '"Roboto", sans-serif',
     fontFamilyMonospace: '"Roboto Mono", monospace',
+
+    fontSizes: {
+      lg: "1.125rem",
+      md: "1rem",
+      sm: "0.875rem",
+      xl: "1.375rem",
+      xs: "0.8125rem",
+    },
+
+    headings: {
+      fontFamily: '"Roboto", sans-serif',
+      fontWeight: "900",
+
+      sizes: {
+        h1: { fontSize: "4.5rem", lineHeight: "0.95" },
+        h2: { fontSize: "2.75rem", lineHeight: "1" },
+        h3: { fontSize: "1.75rem", lineHeight: "1.1" },
+        h4: { fontSize: "1.375rem", lineHeight: "1.2" },
+        h5: { fontSize: "1.125rem", lineHeight: "1.25" },
+        h6: { fontSize: "0.875rem", lineHeight: "1.25" },
+      },
+    },
+
+    lineHeights: {
+      lg: "1.7",
+      md: "1.5",
+      sm: "1.5",
+      xl: "1.5",
+      xs: "1.4",
+    },
+
     luminanceThreshold: 0.33,
 
     other: {
