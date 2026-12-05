@@ -7,7 +7,7 @@
     }
 
     & > *:nth-child(odd) {
-      background-color: var(--mantine-color-default-alternative);
+      background-color: var(--mantine-color-default-hover);
     }
   }
 

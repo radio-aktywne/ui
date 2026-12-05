@@ -1,6 +1,6 @@
 @layer radio-aktywne {
   .root {
-    background-color: var(--mantine-color-midground);
+    border: 0.125rem solid var(--mantine-color-text);
     overflow: auto;
   }
 }

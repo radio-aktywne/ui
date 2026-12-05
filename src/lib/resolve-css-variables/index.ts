@@ -1,0 +1,1 @@
+export { resolveCssVariables } from "./main";

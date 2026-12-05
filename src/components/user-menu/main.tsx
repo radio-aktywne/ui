@@ -32,7 +32,7 @@ export function UserMenu({
     <FloatingMenu position="top-right" {...input}>
       <FloatingMenu.Target>
         <MantineActionIcon
-          bg="var(--mantine-color-midground)"
+          bg="var(--mantine-color-body)"
           color={rawColor}
           size={size}
           style={{
@@ -50,7 +50,7 @@ export function UserMenu({
           <MdPerson size="75%" />
         </MantineActionIcon>
       </FloatingMenu.Target>
-      <FloatingMenu.Dropdown bg="var(--mantine-color-midground)">
+      <FloatingMenu.Dropdown bg="var(--mantine-color-body)">
         <List>
           <ListItem p="0.5rem">
             <MantineText fw="bold" size="sm">

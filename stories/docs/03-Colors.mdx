@@ -1,18 +1,39 @@
 import { ColorItem, ColorPalette, Meta } from "@storybook/addon-docs/blocks";
 
-import { theme } from "../../src";
+import { constants, theme } from "../../src";
 
 <Meta title="Docs/Colors" />
 
 # Colors
 
 <ColorPalette>
-  {Object.entries(theme.colors).map(([name, colors]) => (
-    <ColorItem
-      colors={colors}
-      key={name}
-      subtitle={name === theme.primaryColor ? "Primary" : undefined}
-      title={name}
-    />
-  ))}
+  {Object.entries(constants.theme.colors)
+    .filter(([name]) => name !== "gray")
+    .map(([name, colors]) => (
+      <ColorItem
+        colors={colors}
+        key={name}
+        subtitle={
+          name === theme.primaryColor
+            ? "Primary"
+            : name === theme.other.errorColor
+              ? "Errors"
+              : undefined
+        }
+        title={name}
+      />
+    ))}
 </ColorPalette>
+
+## Color scheme
+
+The theme is made for Mantine's light color scheme only.
+Pass `resolveCssVariables` and the theme to `MantineProvider` and force the light scheme:
+
+```tsx
+<MantineProvider
+  cssVariablesResolver={resolveCssVariables}
+  forceColorScheme="light"
+  theme={theme}
+/>
+```

@@ -4,16 +4,16 @@
   }
 
   .cell-even {
-    background-color: var(--mantine-color-foreground-alternative);
+    background-color: var(--mantine-color-default-hover);
   }
 
   .cell-odd {
-    background-color: var(--mantine-color-foreground);
+    background-color: var(--mantine-color-default);
   }
 
   .columns-header {
     align-items: center;
-    background-color: var(--mantine-color-midground);
+    background-color: var(--mantine-color-body);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -21,16 +21,16 @@
   }
 
   .corner {
-    background-color: var(--mantine-color-midground);
+    background-color: var(--mantine-color-body);
   }
 
   .grid {
-    background-color: var(--mantine-color-midground);
+    background-color: var(--mantine-color-body);
   }
 
   .rows-header {
     align-items: center;
-    background-color: var(--mantine-color-midground);
+    background-color: var(--mantine-color-body);
     display: flex;
     flex-direction: row;
     justify-content: center;

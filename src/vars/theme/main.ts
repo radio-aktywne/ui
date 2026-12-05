@@ -43,6 +43,7 @@ import switchClasses from "./Switch.module.css";
 
 export const theme = createTheme({
   autoContrast: constants.theme.autoContrast,
+  black: constants.theme.black,
   colors: constants.theme.colors,
 
   components: {
@@ -209,7 +210,7 @@ export const theme = createTheme({
 
     Title: Title.extend({
       defaultProps: {
-        c: "var(--mantine-primary-color-text)",
+        c: "var(--mantine-primary-color-filled)",
       },
     }),
   },
@@ -220,11 +221,11 @@ export const theme = createTheme({
   fontFamily: constants.theme.fontFamily,
   fontFamilyMonospace: constants.theme.fontFamilyMonospace,
   luminanceThreshold: constants.theme.luminanceThreshold,
+  other: constants.theme.other,
   primaryColor: constants.theme.primaryColor,
   primaryShade: constants.theme.primaryShade,
   respectReducedMotion: constants.theme.respectReducedMotion,
   shadows: constants.theme.shadows,
-
   variantColorResolver: (input) => {
     const parsed = parseThemeColor({ color: input.color, theme: input.theme });
     const resolved = defaultVariantColorsResolver(input);
@@ -260,4 +261,6 @@ export const theme = createTheme({
 
     return resolved;
   },
+
+  white: constants.theme.white,
 });

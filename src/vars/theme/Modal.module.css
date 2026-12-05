@@ -4,13 +4,12 @@
   }
 
   .header {
-    background-color: var(--mantine-color-midground);
     gap: var(--mantine-spacing-md);
     position: relative;
   }
 
   .title {
-    color: var(--mantine-primary-color-text);
+    color: var(--mantine-primary-color-filled);
     font-family: var(--mantine-font-family-headings);
     font-size: var(--mantine-h2-font-size);
     font-weight: var(--mantine-h2-font-weight);
