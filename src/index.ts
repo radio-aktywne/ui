@@ -54,4 +54,6 @@ export type { UserMenuInput } from "./components/user-menu";
 
 export { constants } from "./constants";
 
+export { resolveCssVariables } from "./lib/resolve-css-variables";
+
 export { theme } from "./vars/theme";

@@ -2,7 +2,7 @@ import type { Preview } from "storybook-react-rsbuild";
 
 import { Box, Container, MantineProvider } from "@mantine/core";
 
-import { Center, Paper, theme } from "../src";
+import { Center, Paper, resolveCssVariables, theme } from "../src";
 
 import "@mantine/core/styles.layer.css";
 import "@mantine/dates/styles.layer.css";
@@ -24,8 +24,8 @@ export default {
 
       return (
         <MantineProvider
-          defaultColorScheme="dark"
-          forceColorScheme="dark" // Only dark mode is supported at the moment
+          cssVariablesResolver={resolveCssVariables}
+          forceColorScheme="light"
           theme={theme}
         >
           <Box h="100%" id="preview" w="100%">

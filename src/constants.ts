@@ -1,6 +1,7 @@
 export const constants = {
   theme: {
     autoContrast: true,
+    black: "#30241a",
 
     colors: {
       dark: [
@@ -13,6 +14,20 @@ export const constants = {
         "#44382c",
         "#3a2e23",
         "#30241a",
+        "#2b2017",
+      ],
+
+      // Mantine uses gray for neutrals and expects its lightest shade to be darker than the background
+      gray: [
+        "#ded3bd",
+        "#bcb29e",
+        "#9b907e",
+        "#796f5f",
+        "#584e40",
+        "#44382c",
+        "#3a2e23",
+        "#30241a",
+        "#2b2017",
         "#2b2017",
       ],
 
@@ -106,6 +121,11 @@ export const constants = {
     fontFamily: '"Roboto", sans-serif',
     fontFamilyMonospace: '"Roboto Mono", monospace',
     luminanceThreshold: 0.33,
+
+    other: {
+      errorColor: "ra-red",
+    },
+
     primaryColor: "ra-green",
     primaryShade: 6,
     respectReducedMotion: true,
@@ -117,5 +137,7 @@ export const constants = {
       xl: "0.875rem -0.875rem var(--mantine-color-shadow)",
       xs: "0.125rem -0.125rem var(--mantine-color-shadow)",
     },
+
+    white: "#fff4dc",
   },
 } as const;

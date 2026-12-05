@@ -12,7 +12,7 @@ import type { BasePaperInput, PaperInput } from "./types";
 
 import classes from "./styles.module.css";
 
-/** Basic midground component for displaying content */
+/** Panel for displaying content */
 export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
   function Paper({
     center = true,
