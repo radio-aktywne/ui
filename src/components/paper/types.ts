@@ -7,9 +7,6 @@ import type {
 import type { ElementType } from "react";
 
 export type BasePaperInput = Omit<MantinePaperProps, "shadow"> & {
-  /** Whether to center content */
-  center?: boolean;
-
   /** Color of the shadow */
   shadowColor?: MantineColor;
 

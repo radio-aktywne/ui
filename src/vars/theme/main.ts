@@ -4,6 +4,7 @@ import {
   ActionIcon,
   Badge,
   Button,
+  Center,
   Checkbox,
   CheckboxIndicator,
   CloseButton,
@@ -37,6 +38,7 @@ import { constants } from "../../constants";
 import actionIconClasses from "./ActionIcon.module.css";
 import badgeClasses from "./Badge.module.css";
 import buttonClasses from "./Button.module.css";
+import centerClasses from "./Center.module.css";
 import checkboxClasses from "./Checkbox.module.css";
 import checkboxIndicatorClasses from "./CheckboxIndicator.module.css";
 import closeButtonClasses from "./CloseButton.module.css";
@@ -94,6 +96,12 @@ export const theme = createTheme({
       classNames: {
         label: buttonClasses.label,
         root: buttonClasses.root,
+      },
+    }),
+
+    Center: Center.extend({
+      classNames: {
+        root: centerClasses.root,
       },
     }),
 

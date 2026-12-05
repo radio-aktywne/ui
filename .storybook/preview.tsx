@@ -1,8 +1,8 @@
 import type { Preview } from "storybook-react-rsbuild";
 
-import { Box, Container, MantineProvider } from "@mantine/core";
+import { Box, Center, Container, MantineProvider } from "@mantine/core";
 
-import { Center, Paper, resolveCssVariables, theme } from "../src";
+import { Paper, resolveCssVariables, theme } from "../src";
 
 import "@mantine/core/styles.layer.css";
 import "@mantine/dates/styles.layer.css";
@@ -33,7 +33,7 @@ export default {
               <Box h="100%" px="xl" py="xl" w="100%">
                 <Container h="100%" w="100%">
                   <Paper h="100%" p="xl" w="100%">
-                    <Center>
+                    <Center h="100%">
                       <Story />
                     </Center>
                   </Paper>
