@@ -19,7 +19,7 @@ const meta = {
       component={Loader}
       property="type"
       rest={input}
-      values={(["oval", "dots"] as const).map((variant) => ({
+      values={(["dots", "bars", "oval"] as const).map((variant) => ({
         label: variant,
         value: variant,
       }))}

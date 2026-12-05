@@ -1,0 +1,6 @@
+@layer radio-aktywne {
+  .root:focus-visible {
+    background-color: var(--ai-hover, var(--ai-bg));
+    color: var(--ai-hover-color, var(--ai-color));
+  }
+}

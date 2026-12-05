@@ -8,6 +8,7 @@ const meta = {
     max: 10,
     min: 1,
     step: 1,
+    w: "100%",
   },
   component: Slider,
   parameters: {

@@ -1,5 +1,13 @@
 @layer radio-aktywne {
+  .input {
+    border-width: 0.125rem;
+  }
+
   .wrapper {
     margin-bottom: unset;
+
+    &[data-variant="filled"] {
+      --input-bg: var(--mantine-color-default);
+    }
   }
 }

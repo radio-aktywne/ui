@@ -159,6 +159,15 @@ export const constants = {
 
     primaryColor: "ra-green",
     primaryShade: 6,
+
+    radius: {
+      lg: "0",
+      md: "0",
+      sm: "0",
+      xl: "0",
+      xs: "0",
+    },
+
     respectReducedMotion: true,
 
     shadows: {

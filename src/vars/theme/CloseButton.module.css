@@ -1,0 +1,9 @@
+@layer radio-aktywne {
+  .root {
+    color: var(--mantine-color-text);
+
+    &:where(:hover, :focus-visible):where(:not(:disabled, [data-disabled])) {
+      color: var(--mantine-primary-color-filled);
+    }
+  }
+}

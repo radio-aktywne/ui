@@ -1,0 +1,7 @@
+@layer radio-aktywne {
+  .item {
+    --menu-item-hover: var(--mantine-color-default);
+
+    outline: none;
+  }
+}

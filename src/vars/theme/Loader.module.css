@@ -2,4 +2,8 @@
   .root::after {
     position: absolute;
   }
+
+  .root > * {
+    border-radius: var(--mantine-radius-default);
+  }
 }

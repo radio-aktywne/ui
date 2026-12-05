@@ -2,45 +2,61 @@
 
 import {
   ActionIcon,
+  Badge,
+  Button,
   Checkbox,
   CheckboxIndicator,
-  CheckIcon,
+  CloseButton,
   Code,
-  Container,
   createTheme,
   defaultVariantColorsResolver,
+  Divider,
+  Drawer,
+  getThemeColor,
   Input,
   InputWrapper,
   Loader,
+  Menu,
   Modal,
   Notification,
   Pagination,
   Paper,
-  parseThemeColor,
+  Popover,
   Radio,
   RadioIndicator,
   rem,
+  Select,
   Slider,
   Switch,
+  Table,
   Text,
-  ThemeIcon,
   Title,
 } from "@mantine/core";
 
 import { constants } from "../../constants";
+import actionIconClasses from "./ActionIcon.module.css";
+import badgeClasses from "./Badge.module.css";
+import buttonClasses from "./Button.module.css";
 import checkboxClasses from "./Checkbox.module.css";
 import checkboxIndicatorClasses from "./CheckboxIndicator.module.css";
+import closeButtonClasses from "./CloseButton.module.css";
+import codeClasses from "./Code.module.css";
+import dividerClasses from "./Divider.module.css";
 import inputClasses from "./Input.module.css";
 import inputWrapperClasses from "./InputWrapper.module.css";
 import loaderClasses from "./Loader.module.css";
+import menuClasses from "./Menu.module.css";
 import modalClasses from "./Modal.module.css";
 import notificationClasses from "./Notification.module.css";
 import paginationClasses from "./Pagination.module.css";
 import paperClasses from "./Paper.module.css";
+import popoverClasses from "./Popover.module.css";
 import radioClasses from "./Radio.module.css";
 import radioIndicatorClasses from "./RadioIndicator.module.css";
+import selectClasses from "./Select.module.css";
 import sliderClasses from "./Slider.module.css";
 import switchClasses from "./Switch.module.css";
+import tableClasses from "./Table.module.css";
 import textClasses from "./Text.module.css";
 import titleClasses from "./Title.module.css";
 
@@ -51,8 +67,33 @@ export const theme = createTheme({
 
   components: {
     ActionIcon: ActionIcon.extend({
+      classNames: {
+        root: actionIconClasses.root,
+      },
+
       defaultProps: {
+        size: "input-sm",
         variant: "transparent",
+      },
+    }),
+
+    Badge: Badge.extend({
+      classNames: {
+        root: badgeClasses.root,
+      },
+
+      defaultProps: {
+        radius: constants.theme.defaultRadius,
+
+        // Mantine applies automatic contrast to badges only when their variant is set
+        variant: "filled",
+      },
+    }),
+
+    Button: Button.extend({
+      classNames: {
+        label: buttonClasses.label,
+        root: buttonClasses.root,
       },
     }),
 
@@ -60,10 +101,6 @@ export const theme = createTheme({
       classNames: {
         icon: checkboxClasses.icon,
         input: checkboxClasses.input,
-      },
-
-      defaultProps: {
-        radius: constants.theme.defaultRadius,
       },
     }),
 
@@ -74,23 +111,51 @@ export const theme = createTheme({
       },
     }),
 
-    Code: Code.extend({
+    CloseButton: CloseButton.extend({
+      classNames: {
+        root: closeButtonClasses.root,
+      },
+
       defaultProps: {
-        bdrs: constants.theme.defaultRadius,
+        variant: "transparent",
       },
     }),
 
-    Container: Container.extend({
+    Code: Code.extend({
+      classNames: {
+        root: codeClasses.root,
+      },
+    }),
+
+    Divider: Divider.extend({
+      classNames: {
+        root: dividerClasses.root,
+      },
+    }),
+
+    Drawer: Drawer.extend({
+      classNames: {
+        body: modalClasses.body,
+        header: modalClasses.header,
+        title: modalClasses.title,
+      },
+
       defaultProps: {
-        px: 0,
-        py: 0,
+        overlayProps: {
+          backgroundOpacity: 0.6,
+          color: "var(--mantine-color-black)",
+        },
+
+        shadow: "md",
       },
     }),
 
     Input: Input.extend({
       classNames: {
+        input: inputClasses.input,
         wrapper: inputClasses.wrapper,
       },
+
       defaultProps: {
         variant: "filled",
       },
@@ -99,6 +164,7 @@ export const theme = createTheme({
     InputWrapper: InputWrapper.extend({
       classNames: {
         error: inputWrapperClasses.error,
+        label: inputWrapperClasses.label,
       },
     }),
 
@@ -106,10 +172,22 @@ export const theme = createTheme({
       classNames: {
         root: loaderClasses.root,
       },
+
+      defaultProps: {
+        type: "dots",
+      },
+    }),
+
+    Menu: Menu.extend({
+      classNames: {
+        dropdown: popoverClasses.dropdown,
+        item: menuClasses.item,
+      },
     }),
 
     Modal: Modal.extend({
       classNames: {
+        body: modalClasses.body,
         content: modalClasses.content,
         header: modalClasses.header,
         title: modalClasses.title,
@@ -119,8 +197,8 @@ export const theme = createTheme({
         centered: true,
 
         overlayProps: {
-          backgroundOpacity: 0.5,
-          blur: 10,
+          backgroundOpacity: 0.6,
+          color: "var(--mantine-color-black)",
         },
 
         shadow: "md",
@@ -132,16 +210,20 @@ export const theme = createTheme({
         body: notificationClasses.body,
         icon: notificationClasses.icon,
         root: notificationClasses.root,
+        title: notificationClasses.title,
+      },
+
+      styles: {
+        root: {
+          "--mantine-shadow-md": constants.theme.shadows.md,
+        },
       },
     }),
 
     Pagination: Pagination.extend({
       classNames: {
         control: paginationClasses.control,
-      },
-
-      defaultProps: {
-        py: "calc(.0625rem * var(--mantine-scale))",
+        root: paginationClasses.root,
       },
     }),
 
@@ -149,9 +231,11 @@ export const theme = createTheme({
       classNames: {
         root: paperClasses.root,
       },
+    }),
 
-      defaultProps: {
-        p: "xl",
+    Popover: Popover.extend({
+      classNames: {
+        dropdown: popoverClasses.dropdown,
       },
     }),
 
@@ -162,7 +246,6 @@ export const theme = createTheme({
       },
 
       defaultProps: {
-        icon: CheckIcon,
         radius: constants.theme.defaultRadius,
       },
     }),
@@ -174,28 +257,30 @@ export const theme = createTheme({
       },
 
       defaultProps: {
-        icon: CheckIcon,
         radius: constants.theme.defaultRadius,
+      },
+    }),
+
+    Select: Select.extend({
+      classNames: {
+        option: selectClasses.option,
       },
     }),
 
     Slider: Slider.extend({
       classNames: {
-        label: sliderClasses.label,
         root: sliderClasses.root,
         thumb: sliderClasses.thumb,
       },
 
       defaultProps: {
-        px: "calc(var(--slider-size) * 3.05)",
-        py: "calc(2.25rem * var(--mantine-scale) + 0.525 * var(--mantine-spacing-xs) + 0.025 * var(--mantine-font-size-xs))",
-        radius: 0,
-        w: "100%",
+        radius: constants.theme.defaultRadius,
       },
     }),
 
     Switch: Switch.extend({
       classNames: {
+        thumb: switchClasses.thumb,
         track: switchClasses.track,
       },
 
@@ -205,15 +290,15 @@ export const theme = createTheme({
       },
     }),
 
-    Text: Text.extend({
+    Table: Table.extend({
       classNames: {
-        root: textClasses.root,
+        table: tableClasses.table,
       },
     }),
 
-    ThemeIcon: ThemeIcon.extend({
-      defaultProps: {
-        variant: "default",
+    Text: Text.extend({
+      classNames: {
+        root: textClasses.root,
       },
     }),
 
@@ -236,43 +321,35 @@ export const theme = createTheme({
   other: constants.theme.other,
   primaryColor: constants.theme.primaryColor,
   primaryShade: constants.theme.primaryShade,
+  radius: constants.theme.radius,
   respectReducedMotion: constants.theme.respectReducedMotion,
   shadows: constants.theme.shadows,
   variantColorResolver: (input) => {
-    const parsed = parseThemeColor({ color: input.color, theme: input.theme });
+    const color = getThemeColor(input.color, input.theme);
     const resolved = defaultVariantColorsResolver(input);
 
-    if (input.variant === "default") {
-      resolved.border = `${rem(1)} solid transparent`;
-    } else if (
-      input.variant === "light" &&
-      parsed.isThemeColor &&
-      parsed.shade === undefined
-    ) {
-      resolved.color = `var(--mantine-color-${parsed.color}-text)`;
-    } else if (
-      input.variant === "outline" &&
-      parsed.isThemeColor &&
-      parsed.shade === undefined
-    ) {
-      resolved.border = `${rem(1)} solid var(--mantine-color-${parsed.color}-filled)`;
-      resolved.color = `var(--mantine-color-${parsed.color}-filled)`;
-    } else if (
-      input.variant === "subtle" &&
-      parsed.isThemeColor &&
-      parsed.shade === undefined
-    ) {
-      resolved.color = `var(--mantine-color-${parsed.color}-text)`;
-    } else if (
-      input.variant === "transparent" &&
-      parsed.isThemeColor &&
-      parsed.shade === undefined
-    ) {
-      resolved.color = `var(--mantine-color-${parsed.color}-filled)`;
+    const text = "var(--mantine-color-text)";
+
+    switch (input.variant) {
+      case "default":
+        return { ...resolved, border: `${rem(1)} solid transparent` };
+      case "light":
+      case "subtle":
+        return { ...resolved, color: text };
+      case "outline":
+        return {
+          ...resolved,
+          background: "transparent",
+          border: `${rem(2)} solid currentColor`,
+          color: text,
+          hover: "transparent",
+          hoverColor: color,
+        };
+      case "transparent":
+        return { ...resolved, color: text, hoverColor: color };
+      default:
+        return resolved;
     }
-
-    return resolved;
   },
-
   white: constants.theme.white,
 });

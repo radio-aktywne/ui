@@ -8,7 +8,7 @@
   .indicator {
     border: none;
 
-    &:not([data-checked="true"], [data-disabled="true"]) {
+    &:not([data-checked], [data-disabled]) {
       background-color: var(--mantine-color-default);
     }
   }

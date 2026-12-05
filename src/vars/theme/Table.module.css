@@ -1,0 +1,5 @@
+@layer radio-aktywne {
+  .table {
+    --table-border-color: var(--mantine-color-default-border);
+  }
+}

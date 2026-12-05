@@ -1,15 +1,36 @@
 @layer radio-aktywne {
   .control {
-    border: none;
+    background-color: transparent;
+    border: 0.125rem solid currentcolor;
+    color: var(--mantine-color-text);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
 
-    &:where(:not([data-active])) {
-      background-color: var(--mantine-color-default);
+    &:where(:focus-visible:not([data-active])) {
+      color: var(--pagination-active-bg);
+    }
 
-      @mixin hover {
-        &:where(:not(:disabled, [data-disabled])) {
-          background-color: var(--mantine-color-default-hover);
-        }
+    &:where([data-active]) {
+      background-color: var(--pagination-active-bg);
+      border-color: var(--pagination-active-bg);
+      color: var(--pagination-active-color, var(--mantine-color-white));
+    }
+
+    &:where(:disabled, [data-disabled]) {
+      background-color: transparent;
+      opacity: 0.4;
+    }
+
+    @mixin hover {
+      &:where(:not(:disabled, [data-disabled], [data-active])) {
+        background-color: transparent;
+        color: var(--pagination-active-bg);
       }
     }
+  }
+
+  .root {
+    /* The height of buttons and inputs */
+    --pagination-control-size: calc(2.25rem * var(--mantine-scale));
   }
 }

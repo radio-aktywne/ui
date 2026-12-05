@@ -6,4 +6,8 @@
     height: 100%;
     width: 100%;
   }
+
+  [data-weekend]:where(:not([data-outside], [data-selected])) {
+    color: var(--mantine-color-text);
+  }
 }

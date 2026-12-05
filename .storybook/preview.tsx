@@ -32,7 +32,7 @@ export default {
             {layout ? (
               <Box h="100%" px="xl" py="xl" w="100%">
                 <Container h="100%" w="100%">
-                  <Paper h="100%" w="100%">
+                  <Paper h="100%" p="xl" w="100%">
                     <Center>
                       <Story />
                     </Center>

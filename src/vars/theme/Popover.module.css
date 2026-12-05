@@ -1,0 +1,5 @@
+@layer radio-aktywne {
+  .dropdown {
+    border: 0.125rem solid var(--mantine-color-text);
+  }
+}

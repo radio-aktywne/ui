@@ -1,0 +1,5 @@
+@layer radio-aktywne {
+  .root {
+    --divider-color: var(--mantine-color-default-border);
+  }
+}

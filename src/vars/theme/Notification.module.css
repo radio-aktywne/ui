@@ -9,13 +9,21 @@
 
   .root {
     --mantine-color-shadow: var(--notification-color);
-    --mantine-shadow-sm: 0.25rem -0.25rem var(--mantine-color-shadow);
 
-    box-shadow: var(--mantine-shadow-sm);
-    padding: var(--mantine-spacing-xs);
+    border: 0.125rem solid var(--mantine-color-text);
+    box-shadow: var(--mantine-shadow-md);
+    padding: var(--mantine-spacing-md);
   }
 
   .root::before {
     display: none;
+  }
+
+  .title {
+    color: var(--mantine-color-text);
+    font-size: var(--mantine-h6-font-size);
+    font-weight: var(--mantine-h6-font-weight);
+    line-height: var(--mantine-h6-line-height);
+    text-transform: uppercase;
   }
 }

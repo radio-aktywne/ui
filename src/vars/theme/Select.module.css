@@ -1,0 +1,10 @@
+@layer radio-aktywne {
+  .option {
+    &:where(:hover, [data-combobox-selected]):where(
+        :not([data-combobox-disabled])
+      ) {
+      background-color: var(--mantine-color-default);
+      color: var(--mantine-color-text);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+@layer radio-aktywne {
+  .root {
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+}
