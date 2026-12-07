@@ -1,6 +1,10 @@
 @layer radio-aktywne {
+  .label {
+    font-size: var(--mantine-font-size-sm);
+    padding: calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-xs);
+  }
+
   .root {
-    /* The same track as switches */
     --slider-track-bg: var(--mantine-color-gray-3);
   }
 

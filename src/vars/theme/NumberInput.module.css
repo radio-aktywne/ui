@@ -1,0 +1,9 @@
+@layer radio-aktywne {
+  .controls {
+    height: calc(var(--input-height) - 0.25rem);
+  }
+
+  .control {
+    height: calc(var(--input-height) / 2 - 0.125rem);
+  }
+}

@@ -3,4 +3,10 @@
     font-weight: 600;
     letter-spacing: 0.06em;
   }
+
+  .root[data-variant="dot"] {
+    background-color: transparent;
+    border: 0.125rem solid var(--badge-dot-color);
+    color: var(--badge-dot-color);
+  }
 }

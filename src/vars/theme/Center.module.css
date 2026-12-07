@@ -1,6 +1,5 @@
 @layer radio-aktywne {
   .root {
-    /* Content larger than the container overflows at the end instead of being cut off at the start */
     align-items: safe center;
     justify-content: safe center;
   }

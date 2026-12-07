@@ -1,3 +1,5 @@
+import "./augmentations";
+
 export { Brand } from "./components/brand";
 export type { BrandInput } from "./components/brand";
 

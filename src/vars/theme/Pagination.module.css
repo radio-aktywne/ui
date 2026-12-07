@@ -30,7 +30,6 @@
   }
 
   .root {
-    /* The height of buttons and inputs */
     --pagination-control-size: calc(2.25rem * var(--mantine-scale));
   }
 }

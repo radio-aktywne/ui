@@ -22,7 +22,7 @@ const meta = {
       component={Badge<"div">}
       property="variant"
       rest={input}
-      values={(["default", "filled", "light", "outline"] as const).map(
+      values={(["default", "dot", "filled", "light", "outline"] as const).map(
         (variant) => ({ label: variant, value: variant }),
       )}
     />

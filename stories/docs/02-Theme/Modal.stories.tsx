@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
-import { Button, Modal } from "@mantine/core";
+import { Button, Modal, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
+import { useCallback } from "react";
+
+import { Panel } from "../../../src";
 
 const meta = {
   args: {
-    children: "Sample content",
     onClose: () => {
       return;
     },
     opened: false,
-    title: "Sample title",
   },
   component: Modal,
   parameters: {
@@ -24,16 +25,18 @@ const meta = {
   render: ({ onClose, ...input }) => {
     const [opened, { close, open }] = useDisclosure(false);
 
+    const handleClose = useCallback(() => {
+      onClose();
+      close();
+    }, [close, onClose]);
+
     return (
       <>
-        <Modal
-          {...input}
-          onClose={() => {
-            onClose();
-            close();
-          }}
-          opened={opened}
-        />
+        <Modal {...input} onClose={handleClose} opened={opened}>
+          <Panel actions={<Modal.CloseButton />} title="Sample title">
+            <Text p="md">Sample content</Text>
+          </Panel>
+        </Modal>
         <Button onClick={open}>Open</Button>
       </>
     );
