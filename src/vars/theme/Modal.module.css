@@ -1,24 +1,17 @@
 @layer radio-aktywne {
-  .body {
-    padding: var(--mantine-spacing-md);
-  }
-
   .content {
-    min-width: max-content;
+    background: none;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
   }
 
-  .header {
-    border-bottom: 0.125rem solid var(--mantine-color-text);
-    gap: var(--mantine-spacing-md);
-    min-height: 3rem;
-    padding: 0 var(--mantine-spacing-md);
-    position: relative;
-  }
-
-  .title {
-    font-size: var(--mantine-h6-font-size);
-    font-weight: var(--mantine-h6-font-weight);
-    line-height: var(--mantine-h6-line-height);
-    text-transform: uppercase;
+  .body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
   }
 }

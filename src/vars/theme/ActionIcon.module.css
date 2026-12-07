@@ -3,4 +3,14 @@
     background-color: var(--ai-hover, var(--ai-bg));
     color: var(--ai-hover-color, var(--ai-color));
   }
+
+  .root:where(
+    :disabled:not([data-loading]),
+    [data-disabled]:not([data-loading])
+  ) {
+    background: var(--ai-bg);
+    border: var(--ai-bd);
+    color: var(--ai-color);
+    opacity: 0.4;
+  }
 }

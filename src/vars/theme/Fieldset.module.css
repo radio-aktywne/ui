@@ -1,0 +1,9 @@
+@layer radio-aktywne {
+  .legend {
+    font-family: var(--mantine-font-family-headings);
+    font-size: var(--mantine-h6-font-size);
+    font-weight: var(--mantine-h6-font-weight);
+    line-height: var(--mantine-h6-line-height);
+    text-transform: uppercase;
+  }
+}

@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   AppShell,
+  Avatar,
   Badge,
   Button,
   Center,
@@ -16,6 +17,7 @@ import {
   Divider,
   Drawer,
   EmptyState,
+  Fieldset,
   getThemeColor,
   Input,
   InputWrapper,
@@ -24,8 +26,10 @@ import {
   Modal,
   NavLink,
   Notification,
+  NumberInput,
   Pagination,
   Paper,
+  Pill,
   Popover,
   Radio,
   RadioIndicator,
@@ -37,6 +41,7 @@ import {
   Text,
   Title,
 } from "@mantine/core";
+import { Notifications } from "@mantine/notifications";
 
 import { constants } from "../../constants";
 import actionIconClasses from "./ActionIcon.module.css";
@@ -50,7 +55,9 @@ import closeButtonClasses from "./CloseButton.module.css";
 import codeClasses from "./Code.module.css";
 import colorSwatchClasses from "./ColorSwatch.module.css";
 import dividerClasses from "./Divider.module.css";
+import drawerClasses from "./Drawer.module.css";
 import emptyStateClasses from "./EmptyState.module.css";
+import fieldsetClasses from "./Fieldset.module.css";
 import inputClasses from "./Input.module.css";
 import inputWrapperClasses from "./InputWrapper.module.css";
 import loaderClasses from "./Loader.module.css";
@@ -58,6 +65,7 @@ import menuClasses from "./Menu.module.css";
 import modalClasses from "./Modal.module.css";
 import navLinkClasses from "./NavLink.module.css";
 import notificationClasses from "./Notification.module.css";
+import numberInputClasses from "./NumberInput.module.css";
 import paginationClasses from "./Pagination.module.css";
 import paperClasses from "./Paper.module.css";
 import popoverClasses from "./Popover.module.css";
@@ -100,6 +108,21 @@ export const theme = createTheme({
 
         mode: "static",
         withBorder: false,
+      },
+    }),
+
+    Avatar: Avatar.extend({
+      defaultProps: {
+        allowedInitialsColors: [
+          "ra-blue",
+          "ra-green",
+          "ra-orange",
+          "ra-pink",
+          "ra-purple",
+          "ra-red",
+        ],
+        color: "initials",
+        radius: constants.theme.defaultRadius,
       },
     }),
 
@@ -179,9 +202,9 @@ export const theme = createTheme({
 
     Drawer: Drawer.extend({
       classNames: {
-        body: modalClasses.body,
-        header: modalClasses.header,
-        title: modalClasses.title,
+        body: drawerClasses.body,
+        header: drawerClasses.header,
+        title: drawerClasses.title,
       },
 
       defaultProps: {
@@ -198,6 +221,16 @@ export const theme = createTheme({
       classNames: {
         root: emptyStateClasses.root,
         title: emptyStateClasses.title,
+      },
+    }),
+
+    Fieldset: Fieldset.extend({
+      classNames: {
+        legend: fieldsetClasses.legend,
+      },
+
+      defaultProps: {
+        variant: "unstyled",
       },
     }),
 
@@ -240,8 +273,6 @@ export const theme = createTheme({
       classNames: {
         body: modalClasses.body,
         content: modalClasses.content,
-        header: modalClasses.header,
-        title: modalClasses.title,
       },
 
       defaultProps: {
@@ -252,7 +283,8 @@ export const theme = createTheme({
           color: "var(--mantine-color-black)",
         },
 
-        shadow: "md",
+        size: "lg",
+        withCloseButton: false,
       },
     }),
 
@@ -278,6 +310,19 @@ export const theme = createTheme({
       },
     }),
 
+    Notifications: Notifications.extend({
+      defaultProps: {
+        position: "top-center",
+      },
+    }),
+
+    NumberInput: NumberInput.extend({
+      classNames: {
+        control: numberInputClasses.control,
+        controls: numberInputClasses.controls,
+      },
+    }),
+
     Pagination: Pagination.extend({
       classNames: {
         control: paginationClasses.control,
@@ -288,6 +333,12 @@ export const theme = createTheme({
     Paper: Paper.extend({
       classNames: {
         root: paperClasses.root,
+      },
+    }),
+
+    Pill: Pill.extend({
+      defaultProps: {
+        radius: constants.theme.defaultRadius,
       },
     }),
 
@@ -327,6 +378,7 @@ export const theme = createTheme({
 
     Slider: Slider.extend({
       classNames: {
+        label: sliderClasses.label,
         root: sliderClasses.root,
         thumb: sliderClasses.thumb,
       },

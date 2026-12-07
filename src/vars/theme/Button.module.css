@@ -10,4 +10,14 @@
     background-color: var(--button-hover, var(--button-bg));
     color: var(--button-hover-color, var(--button-color));
   }
+
+  .root:where(
+    :disabled:not([data-loading]),
+    [data-disabled]:not([data-loading])
+  ) {
+    background: var(--button-bg);
+    border: var(--button-bd);
+    color: var(--button-color);
+    opacity: 0.4;
+  }
 }

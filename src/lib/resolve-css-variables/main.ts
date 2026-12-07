@@ -1,6 +1,6 @@
 import type { CSSVariablesResolver, MantineTheme } from "@mantine/core";
 
-/** Resolves the CSS variables of the theme, to be passed to `MantineProvider` with the light color scheme */
+/** Resolves CSS variables of the theme */
 export function resolveCssVariables(theme: MantineTheme) {
   return {
     dark: {},
@@ -12,7 +12,7 @@ export function resolveCssVariables(theme: MantineTheme) {
       "--mantine-color-disabled": "var(--mantine-color-dark-1)",
       "--mantine-color-disabled-border": "var(--mantine-color-dark-2)",
       "--mantine-color-disabled-color": "var(--mantine-color-dark-3)",
-      "--mantine-color-error": `var(--mantine-color-${theme.other.errorColor}-filled)`,
+      "--mantine-color-error": `var(--mantine-color-${theme.other.colors.error}-filled)`,
       "--mantine-color-placeholder": "var(--mantine-color-dark-4)",
       "--mantine-color-success": "var(--mantine-primary-color-filled)",
     },

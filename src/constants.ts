@@ -17,7 +17,6 @@ export const constants = {
         "#2b2017",
       ],
 
-      // Mantine uses gray for neutrals and expects its lightest shade to be darker than the background
       gray: [
         "#ded3bd",
         "#bcb29e",
@@ -151,10 +150,12 @@ export const constants = {
       xs: "1.4",
     },
 
-    luminanceThreshold: 0.33,
+    luminanceThreshold: 0.2,
 
     other: {
-      errorColor: "ra-red",
+      colors: {
+        error: "ra-red",
+      },
     },
 
     primaryColor: "ra-green",

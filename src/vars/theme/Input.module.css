@@ -4,6 +4,10 @@
   }
 
   .wrapper {
+    --left-section-start: 0.125rem;
+    --right-section-end: 0.125rem;
+    --section-y: 0.125rem;
+
     margin-bottom: unset;
 
     &[data-variant="filled"] {
