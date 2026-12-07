@@ -2,4 +2,62 @@
   .table {
     --table-border-color: var(--mantine-color-default-border);
   }
+
+  .td:first-child,
+  .th:first-child {
+    padding-inline-start: var(--mantine-spacing-md);
+  }
+
+  .td:last-child,
+  .th:last-child {
+    padding-inline-end: var(--mantine-spacing-md);
+  }
+
+  .th {
+    box-shadow: inset 0 -0.125rem var(--mantine-color-text);
+    color: var(--mantine-color-dimmed);
+    font-size: var(--mantine-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: var(--mantine-line-height-xs);
+    text-transform: uppercase;
+  }
+
+  .thead > tr {
+    border-bottom: none;
+  }
+
+  .tr:has(> .td:first-child a) {
+    position: relative;
+  }
+
+  .td:first-child a {
+    color: inherit;
+    outline: none;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      inset: 0;
+      position: absolute;
+    }
+  }
+
+  .tr:has(> .td:first-child a):hover > .td:first-child,
+  .tr:has(> .td:first-child a:focus-visible) > .td:first-child {
+    color: var(--mantine-primary-color-filled);
+  }
+
+  .td:not(:first-child) :where(a, button, input) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tr[data-selected] {
+    background-color: var(--mantine-primary-color-light);
+  }
+
+  .tr[data-selected] > .td:first-child {
+    box-shadow: inset 0.25rem 0 var(--mantine-primary-color-filled);
+  }
 }

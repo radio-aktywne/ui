@@ -13,6 +13,14 @@ export type { LogoInput } from "./components/logo";
 export { NavMenu } from "./components/nav-menu";
 export type { NavMenuInput } from "./components/nav-menu";
 
+export { Page } from "./components/page";
+export type { PageInput } from "./components/page";
+export { PageHeader } from "./components/page-header";
+export type { PageHeaderInput } from "./components/page-header";
+
+export { Panel } from "./components/panel";
+export type { PanelInput } from "./components/panel";
+
 export { Paper } from "./components/paper";
 export type { PaperInput } from "./components/paper";
 

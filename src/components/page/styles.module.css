@@ -1,0 +1,29 @@
+@layer radio-aktywne {
+  .root {
+    --page-header-height: 4.5rem;
+    --page-header-gap: var(--mantine-spacing-xs);
+
+    display: grid;
+    gap: var(--mantine-spacing-xl);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    grid-template-rows: auto;
+    height: 100%;
+    padding: 0 calc(var(--mantine-spacing-lg) + 0.5rem)
+      var(--mantine-spacing-lg) var(--mantine-spacing-lg);
+
+    &::before {
+      content: "";
+      grid-column: 1 / -1;
+      grid-row: 1;
+      height: calc(
+        var(--page-header-height) + var(--page-header-gap) -
+          var(--mantine-spacing-xl)
+      );
+    }
+  }
+
+  .root > * {
+    min-width: 0;
+  }
+}

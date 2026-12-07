@@ -1,0 +1,10 @@
+@layer radio-aktywne {
+  .root {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: var(--page-header-height);
+    justify-content: space-between;
+    margin-bottom: calc(var(--page-header-gap) - var(--mantine-spacing-xl));
+    margin-right: -0.5rem;
+  }
+}
