@@ -1,0 +1,30 @@
+@layer radio-aktywne {
+  .label {
+    font-size: var(--mantine-font-size-md);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .root {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+    width: auto;
+
+    @mixin hover {
+      background-color: transparent;
+      color: var(--mantine-primary-color-filled);
+    }
+  }
+
+  .root:focus-visible {
+    color: var(--mantine-primary-color-filled);
+    outline: none;
+  }
+
+  .root:where([data-active], [aria-current="page"]) {
+    background-color: transparent;
+    box-shadow: inset 0 -0.25rem var(--mantine-primary-color-filled);
+    color: var(--mantine-primary-color-filled);
+  }
+}
