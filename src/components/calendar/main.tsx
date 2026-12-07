@@ -2,7 +2,11 @@
 
 import type { ElementType } from "react";
 
-import { Text as MantineText } from "@mantine/core";
+import {
+  getThemeColor,
+  Text as MantineText,
+  useMantineTheme,
+} from "@mantine/core";
 import clsx from "clsx";
 import { Fragment } from "react";
 
@@ -19,11 +23,15 @@ import classes from "./styles.module.css";
 export function Calendar<C extends ElementType = "div">({
   children,
   className,
+  color = "ra-red",
   current,
   grow = true,
   now,
+  style,
   ...input
 }: CalendarInput<C>) {
+  const theme = useMantineTheme();
+
   const localNow = dayjs(now).local();
   const localCurrent = dayjs(current ?? now).local();
 
@@ -33,26 +41,33 @@ export function Calendar<C extends ElementType = "div">({
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <TableGrid<any>
-      cellHeight="minmax(var(--mantine-spacing-lg), 1fr)"
+      cellHeight="minmax(var(--mantine-spacing-xl), 1fr)"
       cellWidth="minmax(0, 1fr)"
       className={className}
       columns={days.length}
       grow={grow}
       rows={constants.hours.length}
+      style={{
+        ...style,
+        "--calendar-color": getThemeColor(color, theme),
+      }}
       {...input}
     >
       <TableGrid.Corner />
-      {days.map((day, i) => (
-        <TableGrid.ColumnsHeader
-          className={clsx(
-            classes["columns-header"],
-            day.isSame(localNow, "day") && classes.today,
-          )}
-          key={i}
-        >
-          <MantineText variant="meta">{day.format("dd D.MM")}</MantineText>
-        </TableGrid.ColumnsHeader>
-      ))}
+      {days.map((day, i) => {
+        const today = day.isSame(localNow, "day");
+
+        return (
+          <TableGrid.ColumnsHeader
+            className={clsx(classes["columns-header"], today && classes.today)}
+            key={i}
+          >
+            <MantineText c={today ? color : undefined} variant="meta">
+              {day.format("dd D.MM")}
+            </MantineText>
+          </TableGrid.ColumnsHeader>
+        );
+      })}
       {constants.hours.map((hour, i) => (
         <Fragment key={i}>
           <TableGrid.RowsHeader className={classes["rows-header"]}>

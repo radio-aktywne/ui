@@ -3,31 +3,59 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { Text } from "@mantine/core";
 import dayjs from "dayjs";
 
-import { Calendar } from "../../src";
+import { Calendar, Panel } from "../../src";
 
 const meta = {
-  argTypes: {
-    grow: {
-      control: "boolean",
-    },
-  },
   component: Calendar,
   parameters: {
     controls: {
-      include: ["grow"],
+      include: [],
+    },
+    preview: {
+      layout: false,
     },
   },
   render: (input) => {
     const now = dayjs();
+    const hour = now.startOf("hour");
 
     return (
-      <Calendar {...input} current={now} now={now}>
-        <Calendar.Item current={now} end={now.add(3, "hour")} start={now}>
-          <Text fw={700} size="sm">
-            Event
-          </Text>
-        </Calendar.Item>
-      </Calendar>
+      <Panel h="100%" title="Calendar">
+        <Calendar {...input} current={now} now={now} p="md">
+          <Calendar.Item
+            active={true}
+            color="ra-red"
+            current={now}
+            end={hour.add(2, "hour")}
+            start={hour.subtract(1, "hour")}
+          >
+            <Text fw="bold" lineClamp={2} size="sm">
+              Happening now
+            </Text>
+          </Calendar.Item>
+          <Calendar.Item
+            color="ra-blue"
+            current={now}
+            end={hour.add(1, "day").add(1, "hour")}
+            start={hour.add(1, "day").subtract(1, "hour")}
+          >
+            <Text fw="bold" lineClamp={2} size="sm">
+              Filled
+            </Text>
+          </Calendar.Item>
+          <Calendar.Item
+            color="ra-blue"
+            current={now}
+            end={hour.subtract(1, "day").add(4, "hour")}
+            start={hour.subtract(1, "day").add(2, "hour")}
+            variant="outline"
+          >
+            <Text fw="bold" lineClamp={2} size="sm">
+              Outlined
+            </Text>
+          </Calendar.Item>
+        </Calendar>
+      </Panel>
     );
   },
 } satisfies Meta<typeof Calendar<"div">>;

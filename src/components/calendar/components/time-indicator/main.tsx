@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  createPolymorphicComponent,
-  getThemeColor,
-  Box as MantineBox,
-  useMantineTheme,
-} from "@mantine/core";
+import { createPolymorphicComponent, Box as MantineBox } from "@mantine/core";
 import clsx from "clsx";
 
 import type { BaseTimeIndicatorInput, TimeIndicatorInput } from "./types";
@@ -19,14 +14,11 @@ export const TimeIndicator = createPolymorphicComponent<
   BaseTimeIndicatorInput
 >(function TimeIndicator({
   className,
-  color = "ra-red",
   current,
   style,
   time,
   ...input
 }: TimeIndicatorInput) {
-  const theme = useMantineTheme();
-
   const localCurrent = dayjs(current).local();
   const localTime = dayjs(time).local();
 
@@ -42,7 +34,6 @@ export const TimeIndicator = createPolymorphicComponent<
         ...style,
         "--day": localTime.weekday() + 1,
         "--hour": localTime.hour(),
-        "--indicator-color": getThemeColor(color, theme),
         "--minute": localTime.minute(),
       }}
       {...input}
