@@ -1,0 +1,34 @@
+@layer radio-aktywne {
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .footer {
+    border-top: 0.0625rem solid var(--mantine-color-default-border);
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  }
+
+  .header {
+    border-bottom: 0.125rem solid var(--mantine-color-text);
+    flex-shrink: 0;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding: 0 var(--mantine-spacing-md);
+  }
+
+  .root {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tools {
+    flex-shrink: 0;
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  }
+}

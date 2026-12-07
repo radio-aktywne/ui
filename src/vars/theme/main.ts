@@ -10,10 +10,12 @@ import {
   CheckboxIndicator,
   CloseButton,
   Code,
+  ColorSwatch,
   createTheme,
   defaultVariantColorsResolver,
   Divider,
   Drawer,
+  EmptyState,
   getThemeColor,
   Input,
   InputWrapper,
@@ -46,7 +48,9 @@ import checkboxClasses from "./Checkbox.module.css";
 import checkboxIndicatorClasses from "./CheckboxIndicator.module.css";
 import closeButtonClasses from "./CloseButton.module.css";
 import codeClasses from "./Code.module.css";
+import colorSwatchClasses from "./ColorSwatch.module.css";
 import dividerClasses from "./Divider.module.css";
+import emptyStateClasses from "./EmptyState.module.css";
 import inputClasses from "./Input.module.css";
 import inputWrapperClasses from "./InputWrapper.module.css";
 import loaderClasses from "./Loader.module.css";
@@ -154,6 +158,19 @@ export const theme = createTheme({
       },
     }),
 
+    ColorSwatch: ColorSwatch.extend({
+      classNames: {
+        alphaOverlay: colorSwatchClasses["alpha-overlay"],
+        shadowOverlay: colorSwatchClasses["shadow-overlay"],
+      },
+
+      defaultProps: {
+        radius: constants.theme.defaultRadius,
+        size: "var(--mantine-spacing-xs)",
+        withShadow: false,
+      },
+    }),
+
     Divider: Divider.extend({
       classNames: {
         root: dividerClasses.root,
@@ -174,6 +191,13 @@ export const theme = createTheme({
         },
 
         shadow: "md",
+      },
+    }),
+
+    EmptyState: EmptyState.extend({
+      classNames: {
+        root: emptyStateClasses.root,
+        title: emptyStateClasses.title,
       },
     }),
 
@@ -327,6 +351,16 @@ export const theme = createTheme({
     Table: Table.extend({
       classNames: {
         table: tableClasses.table,
+        td: tableClasses.td,
+        th: tableClasses.th,
+        thead: tableClasses.thead,
+        tr: tableClasses.tr,
+      },
+
+      defaultProps: {
+        layout: "fixed",
+        stickyHeader: true,
+        tabularNums: true,
       },
     }),
 
