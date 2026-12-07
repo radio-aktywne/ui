@@ -7,6 +7,9 @@ import type { Dayjs } from "dayjs";
 import type { ElementType, PropsWithoutRef } from "react";
 
 export type BaseCalendarItemInput = MantineBoxComponentProps & {
+  /** Whether the item is happening now */
+  active?: boolean;
+
   /** Color of the calendar item */
   color?: MantineColor;
 
@@ -18,6 +21,9 @@ export type BaseCalendarItemInput = MantineBoxComponentProps & {
 
   /** Start time of the calendar item */
   start: Dayjs;
+
+  /** Variant of the calendar item */
+  variant?: "filled" | "outline";
 };
 
 export type CalendarItemInput<C extends ElementType = "div"> = PropsWithoutRef<

@@ -19,10 +19,6 @@
   }
 
   .today {
-    border-bottom: 0.125rem solid var(--mantine-color-text);
-
-    & > * {
-      color: var(--mantine-color-text);
-    }
+    border-bottom: 0.125rem solid var(--calendar-color);
   }
 }

@@ -20,12 +20,15 @@ export const CalendarItem = createPolymorphicComponent<
   "div",
   BaseCalendarItemInput
 >(function CalendarItem({
+  active,
   className,
   color,
   current,
   end,
+  mod,
   start,
   style,
+  variant = "filled",
   ...input
 }: CalendarItemInput) {
   const theme = useMantineTheme();
@@ -55,6 +58,7 @@ export const CalendarItem = createPolymorphicComponent<
     <MantineBox
       className={clsx(classes.item, className)}
       key={i}
+      mod={[{ active: active }, mod]}
       style={{
         ...style,
         "--day": part.start.weekday() + 1,
@@ -69,6 +73,7 @@ export const CalendarItem = createPolymorphicComponent<
         "--start-hour": part.start.hour(),
         "--start-minute": part.start.minute(),
       }}
+      variant={variant}
       {...input}
     />
   ));

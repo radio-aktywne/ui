@@ -18,6 +18,31 @@
     top: calc(var(--start-minute) / 60 * 100% + 0.125rem);
   }
 
+  .item:where(a) {
+    text-decoration: none;
+  }
+
+  .item[data-variant="outline"] {
+    background-color: var(--mantine-color-body);
+    box-shadow: inset 0 0 0 0.125rem var(--item-color);
+    color: var(--mantine-color-text);
+  }
+
+  .item[data-active] {
+    align-items: baseline;
+    column-gap: var(--mantine-spacing-xs);
+    flex-direction: row;
+
+    &::before {
+      background-color: currentcolor;
+      border-radius: 50%;
+      content: "";
+      flex-shrink: 0;
+      height: 0.5rem;
+      width: 0.5rem;
+    }
+  }
+
   :is(a, button):is(:hover, :focus-visible) > .item,
   .item:is(a, button):is(:hover, :focus-visible) {
     outline: 0.125rem solid var(--mantine-color-text);
