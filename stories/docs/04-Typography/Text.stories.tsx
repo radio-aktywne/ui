@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Text } from "@mantine/core";
 
-import { Variants } from "../../utils/Variants";
+import { Variants as VariantsGrid } from "../../utils/Variants";
 
 const meta = {
   args: {
@@ -26,7 +26,7 @@ export default meta;
 
 export const Sizes = {
   render: (input) => (
-    <Variants
+    <VariantsGrid
       align="baseline"
       component={Text<"p">}
       property="size"
@@ -49,7 +49,7 @@ export const Sizes = {
 
 export const Weights = {
   render: (input) => (
-    <Variants
+    <VariantsGrid
       align="baseline"
       component={Text<"p">}
       property="fw"
@@ -70,19 +70,25 @@ export const Weights = {
   ),
 } satisfies Story;
 
-export const Meta = {
-  args: {
-    variant: "meta",
-  },
+export const Variants = {
   render: (input) => (
-    <Text
-      {...input}
-      style={{
-        overflow: "hidden",
-        textAlign: "start",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
+    <VariantsGrid
+      align="baseline"
+      component={Text<"p">}
+      property="variant"
+      rest={{
+        ...input,
+        style: {
+          overflow: "hidden",
+          textAlign: "start",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+        },
       }}
+      values={(["default", "meta"] as const).map((variant) => ({
+        label: variant,
+        value: variant,
+      }))}
     />
   ),
 } satisfies Story;

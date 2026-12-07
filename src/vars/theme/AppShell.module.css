@@ -1,0 +1,16 @@
+@layer radio-aktywne {
+  .header {
+    --mantine-color-text: var(--mantine-color-white);
+
+    align-items: center;
+    background-color: var(--mantine-color-black);
+    color: var(--mantine-color-text);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--mantine-spacing-lg);
+  }
+
+  .main {
+    min-height: 0;
+  }
+}

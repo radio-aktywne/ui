@@ -2,6 +2,7 @@
 
 import {
   ActionIcon,
+  AppShell,
   Badge,
   Button,
   Center,
@@ -19,6 +20,7 @@ import {
   Loader,
   Menu,
   Modal,
+  NavLink,
   Notification,
   Pagination,
   Paper,
@@ -36,6 +38,7 @@ import {
 
 import { constants } from "../../constants";
 import actionIconClasses from "./ActionIcon.module.css";
+import appShellClasses from "./AppShell.module.css";
 import badgeClasses from "./Badge.module.css";
 import buttonClasses from "./Button.module.css";
 import centerClasses from "./Center.module.css";
@@ -49,6 +52,7 @@ import inputWrapperClasses from "./InputWrapper.module.css";
 import loaderClasses from "./Loader.module.css";
 import menuClasses from "./Menu.module.css";
 import modalClasses from "./Modal.module.css";
+import navLinkClasses from "./NavLink.module.css";
 import notificationClasses from "./Notification.module.css";
 import paginationClasses from "./Pagination.module.css";
 import paperClasses from "./Paper.module.css";
@@ -79,6 +83,22 @@ export const theme = createTheme({
       },
     }),
 
+    AppShell: AppShell.extend({
+      classNames: {
+        header: appShellClasses.header,
+        main: appShellClasses.main,
+      },
+
+      defaultProps: {
+        header: {
+          height: "auto",
+        },
+
+        mode: "static",
+        withBorder: false,
+      },
+    }),
+
     Badge: Badge.extend({
       classNames: {
         root: badgeClasses.root,
@@ -87,7 +107,6 @@ export const theme = createTheme({
       defaultProps: {
         radius: constants.theme.defaultRadius,
 
-        // Mantine applies automatic contrast to badges only when their variant is set
         variant: "filled",
       },
     }),
@@ -210,6 +229,13 @@ export const theme = createTheme({
         },
 
         shadow: "md",
+      },
+    }),
+
+    NavLink: NavLink.extend({
+      classNames: {
+        label: navLinkClasses.label,
+        root: navLinkClasses.root,
       },
     }),
 

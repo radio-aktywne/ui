@@ -15,6 +15,9 @@ export default defineConfig({
     },
   ],
   output: {
+    dataUriLimit: {
+      svg: Number.MAX_SAFE_INTEGER,
+    },
     distPath: {
       root: "build",
     },
