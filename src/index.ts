@@ -20,9 +20,6 @@ export type { PageInput } from "./components/page";
 export { PageHeader } from "./components/page-header";
 export type { PageHeaderInput } from "./components/page-header";
 
-export { Pager } from "./components/pager";
-export type { PagerInput } from "./components/pager";
-
 export { Panel } from "./components/panel";
 export type { PanelInput } from "./components/panel";
 

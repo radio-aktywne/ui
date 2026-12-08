@@ -1,4 +1,10 @@
 export const constants = {
+  frame: {
+    bar: {
+      height: "3.5rem",
+    },
+  },
+
   theme: {
     autoContrast: true,
     black: "#30241a",

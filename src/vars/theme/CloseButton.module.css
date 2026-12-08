@@ -5,5 +5,10 @@
     &:where(:hover, :focus-visible):where(:not(:disabled, [data-disabled])) {
       color: var(--mantine-primary-color-filled);
     }
+
+    & > svg {
+      height: var(--cb-icon-size);
+      width: var(--cb-icon-size);
+    }
   }
 }

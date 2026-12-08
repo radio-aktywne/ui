@@ -1,7 +1,6 @@
 @layer radio-aktywne {
   .content {
     background: none;
-    border: none;
     box-shadow: none;
     display: flex;
     flex-direction: column;

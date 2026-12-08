@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { ActionIcon } from "@mantine/core";
-import { MdFavorite } from "react-icons/md";
+import { TbHeart } from "react-icons/tb";
 
 import { Variants } from "../../utils/Variants";
 
 const meta = {
   args: {
-    children: <MdFavorite />,
+    children: <TbHeart />,
   },
   component: ActionIcon,
   parameters: {

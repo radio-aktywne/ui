@@ -1,0 +1,19 @@
+@layer radio-aktywne {
+  .code-highlight {
+    --ch-background: alpha(var(--mantine-color-default), 0.4);
+    --shiki-foreground: var(--mantine-color-text);
+    --shiki-token-constant: light-dark(
+      var(--mantine-color-ra-orange-8),
+      var(--mantine-color-ra-orange-4)
+    );
+    --shiki-token-keyword: light-dark(
+      var(--mantine-color-ra-blue-8),
+      var(--mantine-color-ra-blue-4)
+    );
+    --shiki-token-punctuation: var(--mantine-color-text);
+    --shiki-token-string-expression: light-dark(
+      var(--mantine-color-ra-green-8),
+      var(--mantine-color-ra-green-4)
+    );
+  }
+}

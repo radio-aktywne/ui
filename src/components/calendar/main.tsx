@@ -4,6 +4,7 @@ import type { ElementType } from "react";
 
 import {
   getThemeColor,
+  Box as MantineBox,
   Text as MantineText,
   useMantineTheme,
 } from "@mantine/core";
@@ -15,7 +16,6 @@ import type { CalendarInput } from "./types";
 import { dayjs } from "../../vars/dayjs";
 import { TableGrid } from "../table-grid";
 import { CalendarItem } from "./components/calendar-item";
-import { TimeIndicator } from "./components/time-indicator";
 import { constants } from "./constants";
 import classes from "./styles.module.css";
 
@@ -77,13 +77,27 @@ export function Calendar<C extends ElementType = "div">({
           </TableGrid.RowsHeader>
           {days.map((_, j) => (
             <TableGrid.Cell
-              className={clsx(classes.cell, i === 0 && classes["first-row"])}
+              className={clsx(
+                classes.cell,
+                i === 0 && classes["first-row"],
+                i === constants.hours.length - 1 && classes["last-row"],
+                j === days.length - 1 && classes["last-column"],
+              )}
               key={`${i}-${j}`}
             />
           ))}
         </Fragment>
       ))}
-      <TimeIndicator current={localCurrent} time={localNow} />
+      {localNow.isSame(localCurrent, "week") && (
+        <MantineBox
+          className={classes.indicator}
+          style={{
+            "--day": localNow.weekday() + 1,
+            "--hour": localNow.hour(),
+            "--minute": localNow.minute(),
+          }}
+        />
+      )}
       {children}
     </TableGrid>
   );

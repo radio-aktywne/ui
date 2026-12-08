@@ -1,0 +1,5 @@
+@layer radio-aktywne {
+  .root:where([data-position^="top"]) {
+    top: calc(var(--notifications-bar-height) + var(--mantine-spacing-md));
+  }
+}
