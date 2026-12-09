@@ -9,6 +9,9 @@ export type { CalendarInput, CalendarItemInput } from "./components/calendar";
 export { Frame } from "./components/frame";
 export type { FrameInput } from "./components/frame";
 
+export { Kicker } from "./components/kicker";
+export type { KickerInput } from "./components/kicker";
+
 export { Logo } from "./components/logo";
 export type { LogoInput } from "./components/logo";
 

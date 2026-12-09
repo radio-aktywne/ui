@@ -18,6 +18,7 @@ const meta = {
   render: (input) => (
     <Group gap="xl">
       <NavLink {...input} active={true} />
+      <NavLink {...input} active={true} color="ra-blue" />
       <NavLink {...input} />
     </Group>
   ),

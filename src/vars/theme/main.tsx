@@ -336,6 +336,13 @@ export const theme = createTheme({
         label: navLinkClasses.label,
         root: navLinkClasses.root,
       },
+
+      vars: (theme, { color }) => ({
+        children: {},
+        root: {
+          "--nl-color": color ? getThemeColor(color, theme) : undefined,
+        },
+      }),
     }),
 
     Notification: Notification.extend({
