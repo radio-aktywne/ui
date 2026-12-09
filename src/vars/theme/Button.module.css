@@ -7,7 +7,10 @@
   }
 
   .root:focus-visible {
-    background-color: var(--button-hover, var(--button-bg));
+    background-color: var(
+      --button-hover,
+      var(--mantine-primary-color-filled-hover)
+    );
     color: var(--button-hover-color, var(--button-color));
   }
 
@@ -15,9 +18,9 @@
     :disabled:not([data-loading]),
     [data-disabled]:not([data-loading])
   ) {
-    background: var(--button-bg);
-    border: var(--button-bd);
-    color: var(--button-color);
+    background: var(--button-bg, var(--mantine-primary-color-filled));
+    border: var(--button-bd, 0.0625rem solid transparent);
+    color: var(--button-color, var(--mantine-color-white));
     opacity: 0.4;
   }
 }

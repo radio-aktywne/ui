@@ -2,10 +2,11 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Menu, NavLink, Text } from "@mantine/core";
 
-import { Frame, NavMenu } from "../../src";
+import { Brand, Frame, NavMenu } from "../../src";
 
 const meta = {
   args: {
+    brand: <Brand />,
     children: <Text p="lg">Content</Text>,
     navigation: (
       <>

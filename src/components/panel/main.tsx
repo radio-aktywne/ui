@@ -14,6 +14,7 @@ import clsx from "clsx";
 import type { BasePanelInput, PanelInput } from "./types";
 
 import { Paper } from "../paper";
+import { constants } from "./constants";
 import classes from "./styles.module.css";
 
 /** Panel with a header and content */
@@ -24,16 +25,28 @@ export const Panel = createPolymorphicComponent<"div", BasePanelInput>(
     className,
     color,
     footer,
+    style,
     title,
     tools,
     ...input
   }: PanelInput) {
     const theme = useMantineTheme();
 
+    const variables =
+      color && color in theme.colors
+        ? Object.fromEntries(
+            constants.color.variables.map((variable) => [
+              `--mantine-primary-color-${variable}`,
+              `var(--mantine-color-${color}-${variable})`,
+            ]),
+          )
+        : undefined;
+
     return (
       <Paper
         className={clsx(classes.root, className)}
         shadowColor={color}
+        style={[variables, style]}
         {...input}
       >
         <MantineGroup className={classes.header} wrap="nowrap">

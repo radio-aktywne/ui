@@ -4,14 +4,17 @@
   }
 
   .icon {
-    margin-inline-end: var(--mantine-spacing-xs);
+    background-color: transparent;
+    color: var(--notification-color);
+    font-size: var(--mantine-font-size-xl);
+    height: auto;
+    margin-inline-end: var(--mantine-spacing-sm);
+    width: auto;
   }
 
   .root {
-    --mantine-color-shadow: var(--notification-color);
-
     border: 0.125rem solid var(--mantine-color-text);
-    box-shadow: var(--mantine-shadow-md);
+    box-shadow: none;
     padding: var(--mantine-spacing-md);
   }
 

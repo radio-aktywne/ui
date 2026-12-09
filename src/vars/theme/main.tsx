@@ -24,11 +24,11 @@ import {
   Loader,
   Menu,
   Modal,
+  MultiSelect,
   NavLink,
   Notification,
   NumberInput,
   Pagination,
-  Paper,
   Pill,
   Popover,
   Radio,
@@ -41,7 +41,18 @@ import {
   Text,
   Title,
 } from "@mantine/core";
+import { CalendarHeader } from "@mantine/dates";
 import { Notifications } from "@mantine/notifications";
+import {
+  TbCheck,
+  TbChevronDown,
+  TbChevronLeft,
+  TbChevronRight,
+  TbChevronsLeft,
+  TbChevronsRight,
+  TbMinus,
+  TbX,
+} from "react-icons/tb";
 
 import { constants } from "../../constants";
 import actionIconClasses from "./ActionIcon.module.css";
@@ -53,6 +64,7 @@ import checkboxClasses from "./Checkbox.module.css";
 import checkboxIndicatorClasses from "./CheckboxIndicator.module.css";
 import closeButtonClasses from "./CloseButton.module.css";
 import codeClasses from "./Code.module.css";
+import codeHighlightClasses from "./CodeHighlight.module.css";
 import colorSwatchClasses from "./ColorSwatch.module.css";
 import dividerClasses from "./Divider.module.css";
 import drawerClasses from "./Drawer.module.css";
@@ -65,9 +77,9 @@ import menuClasses from "./Menu.module.css";
 import modalClasses from "./Modal.module.css";
 import navLinkClasses from "./NavLink.module.css";
 import notificationClasses from "./Notification.module.css";
+import notificationsClasses from "./Notifications.module.css";
 import numberInputClasses from "./NumberInput.module.css";
 import paginationClasses from "./Pagination.module.css";
-import paperClasses from "./Paper.module.css";
 import popoverClasses from "./Popover.module.css";
 import radioClasses from "./Radio.module.css";
 import radioIndicatorClasses from "./RadioIndicator.module.css";
@@ -103,7 +115,7 @@ export const theme = createTheme({
 
       defaultProps: {
         header: {
-          height: "auto",
+          height: constants.frame.bar.height,
         },
 
         mode: "static",
@@ -145,6 +157,13 @@ export const theme = createTheme({
       },
     }),
 
+    CalendarHeader: CalendarHeader.extend({
+      defaultProps: {
+        nextIcon: <TbChevronRight />,
+        previousIcon: <TbChevronLeft />,
+      },
+    }),
+
     Center: Center.extend({
       classNames: {
         root: centerClasses.root,
@@ -156,12 +175,22 @@ export const theme = createTheme({
         icon: checkboxClasses.icon,
         input: checkboxClasses.input,
       },
+
+      defaultProps: {
+        icon: ({ indeterminate, ...input }) =>
+          indeterminate ? <TbMinus {...input} /> : <TbCheck {...input} />,
+      },
     }),
 
     CheckboxIndicator: CheckboxIndicator.extend({
       classNames: {
         icon: checkboxIndicatorClasses.icon,
         indicator: checkboxIndicatorClasses.indicator,
+      },
+
+      defaultProps: {
+        icon: ({ indeterminate, ...input }) =>
+          indeterminate ? <TbMinus {...input} /> : <TbCheck {...input} />,
       },
     }),
 
@@ -171,6 +200,7 @@ export const theme = createTheme({
       },
 
       defaultProps: {
+        icon: <TbX />,
         variant: "transparent",
       },
     }),
@@ -180,6 +210,12 @@ export const theme = createTheme({
         root: codeClasses.root,
       },
     }),
+
+    CodeHighlight: {
+      classNames: {
+        codeHighlight: codeHighlightClasses["code-highlight"],
+      },
+    },
 
     ColorSwatch: ColorSwatch.extend({
       classNames: {
@@ -203,6 +239,7 @@ export const theme = createTheme({
     Drawer: Drawer.extend({
       classNames: {
         body: drawerClasses.body,
+        content: drawerClasses.content,
         header: drawerClasses.header,
         title: drawerClasses.title,
       },
@@ -212,8 +249,6 @@ export const theme = createTheme({
           backgroundOpacity: 0.6,
           color: "var(--mantine-color-black)",
         },
-
-        shadow: "md",
       },
     }),
 
@@ -264,8 +299,10 @@ export const theme = createTheme({
 
     Menu: Menu.extend({
       classNames: {
-        dropdown: popoverClasses.dropdown,
+        divider: menuClasses.divider,
+        dropdown: menuClasses.dropdown,
         item: menuClasses.item,
+        itemSection: menuClasses["item-section"],
       },
     }),
 
@@ -288,6 +325,12 @@ export const theme = createTheme({
       },
     }),
 
+    MultiSelect: MultiSelect.extend({
+      defaultProps: {
+        rightSection: <TbChevronDown />,
+      },
+    }),
+
     NavLink: NavLink.extend({
       classNames: {
         label: navLinkClasses.label,
@@ -302,17 +345,21 @@ export const theme = createTheme({
         root: notificationClasses.root,
         title: notificationClasses.title,
       },
-
-      styles: {
-        root: {
-          "--mantine-shadow-md": constants.theme.shadows.md,
-        },
-      },
     }),
 
     Notifications: Notifications.extend({
+      classNames: {
+        root: notificationsClasses.root,
+      },
+
       defaultProps: {
         position: "top-center",
+      },
+
+      styles: {
+        root: {
+          "--notifications-bar-height": constants.frame.bar.height,
+        },
       },
     }),
 
@@ -328,11 +375,13 @@ export const theme = createTheme({
         control: paginationClasses.control,
         root: paginationClasses.root,
       },
-    }),
 
-    Paper: Paper.extend({
-      classNames: {
-        root: paperClasses.root,
+      defaultProps: {
+        firstIcon: TbChevronsLeft,
+        lastIcon: TbChevronsRight,
+        nextIcon: TbChevronRight,
+        previousIcon: TbChevronLeft,
+        withEdges: true,
       },
     }),
 
@@ -373,6 +422,10 @@ export const theme = createTheme({
     Select: Select.extend({
       classNames: {
         option: selectClasses.option,
+      },
+
+      defaultProps: {
+        rightSection: <TbChevronDown />,
       },
     }),
 
@@ -445,7 +498,10 @@ export const theme = createTheme({
   respectReducedMotion: constants.theme.respectReducedMotion,
   shadows: constants.theme.shadows,
   variantColorResolver: (input) => {
-    const color = getThemeColor(input.color, input.theme);
+    const color =
+      input.color === input.theme.primaryColor
+        ? "var(--mantine-primary-color-filled)"
+        : getThemeColor(input.color, input.theme);
     const resolved = defaultVariantColorsResolver(input);
 
     const text = "var(--mantine-color-text)";

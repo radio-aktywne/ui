@@ -33,12 +33,24 @@ export const CalendarItem = createPolymorphicComponent<
 }: CalendarItemInput) {
   const theme = useMantineTheme();
 
-  const resolvedColor = getThemeColor(color, theme);
-  const textColor = getContrastColor({
-    autoContrast: true,
-    color: color ?? theme.primaryColor,
-    theme: theme,
-  });
+  const colors = {
+    filled: theme.variantColorResolver({
+      color: color ?? theme.primaryColor,
+      theme: theme,
+      variant: "filled",
+    }),
+    item: getThemeColor(color, theme),
+    light: theme.variantColorResolver({
+      color: color ?? theme.primaryColor,
+      theme: theme,
+      variant: "light",
+    }),
+    text: getContrastColor({
+      autoContrast: true,
+      color: color ?? theme.primaryColor,
+      theme: theme,
+    }),
+  };
 
   const localCurrent = dayjs(current).local();
   const localEnd = dayjs(end).local();
@@ -68,8 +80,10 @@ export const CalendarItem = createPolymorphicComponent<
             ? 24
             : part.end.hour(),
         "--end-minute": part.end.minute(),
-        "--item-color": resolvedColor,
-        "--item-text": textColor,
+        "--item-color": colors.item,
+        "--item-hover": colors.filled.hover,
+        "--item-light": colors.light.background,
+        "--item-text": colors.text,
         "--start-hour": part.start.hour(),
         "--start-minute": part.start.minute(),
       }}

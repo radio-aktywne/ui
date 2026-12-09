@@ -1,0 +1,5 @@
+@layer radio-aktywne {
+  .target:where([data-expanded]) .chevron {
+    transform: rotate(180deg);
+  }
+}

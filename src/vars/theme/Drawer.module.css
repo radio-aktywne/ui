@@ -3,6 +3,11 @@
     padding: var(--mantine-spacing-md);
   }
 
+  .content {
+    border: 0.125rem solid var(--mantine-color-text);
+    box-shadow: none;
+  }
+
   .header {
     border-bottom: 0.125rem solid var(--mantine-color-text);
     gap: var(--mantine-spacing-md);

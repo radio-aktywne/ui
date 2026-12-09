@@ -13,8 +13,12 @@
 
   .root {
     align-items: center;
+    align-self: stretch;
     display: flex;
     gap: var(--mantine-spacing-xs);
-    padding: var(--mantine-spacing-sm) 0;
+
+    &:where(:not([href])) {
+      cursor: default;
+    }
   }
 }

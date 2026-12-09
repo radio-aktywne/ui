@@ -45,7 +45,11 @@
 
   :is(a, button):is(:hover, :focus-visible) > .item,
   .item:is(a, button):is(:hover, :focus-visible) {
-    outline: 0.125rem solid var(--mantine-color-text);
-    outline-offset: -0.125rem;
+    background-color: var(--item-hover);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) > .item[data-variant="outline"],
+  .item[data-variant="outline"]:is(a, button):is(:hover, :focus-visible) {
+    background-color: var(--item-light);
   }
 }

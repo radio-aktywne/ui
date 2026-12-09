@@ -1,7 +1,26 @@
 @layer radio-aktywne {
+  .divider {
+    margin: 0;
+  }
+
+  .dropdown {
+    border: 0.125rem solid var(--mantine-color-text);
+    padding: 0;
+  }
+
   .item {
     --menu-item-hover: var(--mantine-color-default);
 
+    font-weight: 700;
     outline: none;
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+
+    &:where(:focus-visible) {
+      background-color: var(--menu-item-hover);
+    }
+  }
+
+  .item-section {
+    font-size: var(--mantine-font-size-xl);
   }
 }

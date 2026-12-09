@@ -6,14 +6,18 @@
     font-size: var(--mantine-font-size-xs);
     font-weight: 600;
 
-    &:where(:focus-visible:not([data-active])) {
+    &:where([data-with-padding]) {
+      border-color: transparent;
+    }
+
+    &:where(:focus-visible) {
       color: var(--pagination-active-bg);
     }
 
     &:where([data-active]) {
-      background-color: var(--pagination-active-bg);
-      border-color: var(--pagination-active-bg);
-      color: var(--pagination-active-color, var(--mantine-color-white));
+      background-color: transparent;
+      box-shadow: inset 0 -0.25rem var(--pagination-active-bg);
+      color: var(--pagination-active-bg);
     }
 
     &:where(:disabled, [data-disabled]) {
@@ -22,7 +26,7 @@
     }
 
     @mixin hover {
-      &:where(:not(:disabled, [data-disabled], [data-active])) {
+      &:where(:not(:disabled, [data-disabled])) {
         background-color: transparent;
         color: var(--pagination-active-bg);
       }
