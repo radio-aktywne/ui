@@ -10,7 +10,7 @@ const meta = {
           <Text>Sample text</Text>
         </AppShell.Header>
         <AppShell.Main>
-          <Text p="lg">Sample content</Text>
+          <Text p="xl">Sample content</Text>
         </AppShell.Main>
       </>
     ),

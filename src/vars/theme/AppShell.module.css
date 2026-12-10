@@ -7,7 +7,7 @@
     color: var(--mantine-color-text);
     display: flex;
     justify-content: space-between;
-    padding: 0 var(--mantine-spacing-lg);
+    padding: 0 var(--mantine-spacing-xl);
   }
 
   :where([data-mode="static"]) .main {

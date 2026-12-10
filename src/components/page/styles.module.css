@@ -9,8 +9,8 @@
     grid-auto-rows: minmax(0, 1fr);
     grid-template-rows: auto;
     height: 100%;
-    padding: 0 calc(var(--mantine-spacing-lg) + 0.5rem)
-      var(--mantine-spacing-lg) var(--mantine-spacing-lg);
+    padding: 0 calc(var(--mantine-spacing-xl) + 0.5rem)
+      var(--mantine-spacing-xl) var(--mantine-spacing-xl);
 
     &::before {
       content: "";
