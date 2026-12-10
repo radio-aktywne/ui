@@ -1,0 +1,27 @@
+@layer radio-aktywne {
+  .content {
+    flex: 1;
+    max-width: 52rem;
+    min-width: 0;
+  }
+
+  .cover {
+    --cover-height: 24rem;
+    --cover-width: auto;
+
+    flex-shrink: 0;
+  }
+
+  .root {
+    --mantine-color-dimmed: var(--mantine-color-dark-2);
+    --mantine-color-text: var(--mantine-color-white);
+
+    align-items: center;
+    background-color: var(--mantine-color-black);
+    color: var(--mantine-color-text);
+    display: flex;
+    gap: calc(var(--mantine-spacing-xl) * 2);
+    justify-content: space-between;
+    padding: calc(var(--mantine-spacing-xl) * 1.5) var(--mantine-spacing-xl);
+  }
+}

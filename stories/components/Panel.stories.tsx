@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
-import { Box, Container, Text } from "@mantine/core";
+import { Text } from "@mantine/core";
 
 import { constants, Panel } from "../../src";
 
@@ -22,17 +22,7 @@ const meta = {
     controls: {
       include: ["color"],
     },
-    preview: {
-      layout: false,
-    },
   },
-  render: (input) => (
-    <Box h="100%" px="xl" py="xl" w="100%">
-      <Container h="100%" w="100%">
-        <Panel {...input} />
-      </Container>
-    </Box>
-  ),
 } satisfies Meta<typeof Panel<"div">>;
 
 type Story = StoryObj<typeof meta>;

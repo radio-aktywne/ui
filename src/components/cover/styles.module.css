@@ -1,0 +1,18 @@
+@layer radio-aktywne {
+  .frame {
+    aspect-ratio: var(--cover-ratio);
+    display: flex;
+    height: var(--cover-height, auto);
+    overflow: hidden;
+    width: var(--cover-width, 100%);
+
+    & > * {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .root {
+    padding: var(--cover-offset) var(--cover-offset) 0 0;
+  }
+}

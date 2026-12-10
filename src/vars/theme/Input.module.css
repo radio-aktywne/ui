@@ -5,6 +5,7 @@
 
   .wrapper {
     --left-section-start: 0.125rem;
+    --mantine-color-text: var(--mantine-color-black);
     --right-section-end: 0.125rem;
     --section-y: 0.125rem;
 

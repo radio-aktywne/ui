@@ -5,6 +5,7 @@ import {
   AppShell,
   Avatar,
   Badge,
+  Blockquote,
   Button,
   Center,
   Checkbox,
@@ -58,6 +59,7 @@ import { constants } from "../../constants";
 import actionIconClasses from "./ActionIcon.module.css";
 import appShellClasses from "./AppShell.module.css";
 import badgeClasses from "./Badge.module.css";
+import blockquoteClasses from "./Blockquote.module.css";
 import buttonClasses from "./Button.module.css";
 import centerClasses from "./Center.module.css";
 import checkboxClasses from "./Checkbox.module.css";
@@ -147,6 +149,12 @@ export const theme = createTheme({
         radius: constants.theme.defaultRadius,
 
         variant: "filled",
+      },
+    }),
+
+    Blockquote: Blockquote.extend({
+      classNames: {
+        root: blockquoteClasses.root,
       },
     }),
 
