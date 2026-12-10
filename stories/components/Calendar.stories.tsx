@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
-import { Text } from "@mantine/core";
+import { ScrollArea, Text } from "@mantine/core";
 import dayjs from "dayjs";
 
-import { Calendar, Panel } from "../../src";
+import { Calendar } from "../../src";
 
 const meta = {
   component: Calendar,
@@ -11,17 +11,14 @@ const meta = {
     controls: {
       include: [],
     },
-    preview: {
-      layout: false,
-    },
   },
   render: (input) => {
     const now = dayjs();
     const hour = now.startOf("hour");
 
     return (
-      <Panel h="100%" title="Calendar">
-        <Calendar {...input} current={now} now={now} p="md">
+      <ScrollArea h="100%" w="100%">
+        <Calendar {...input} current={now} now={now}>
           <Calendar.Item
             active={true}
             color="ra-red"
@@ -55,7 +52,7 @@ const meta = {
             </Text>
           </Calendar.Item>
         </Calendar>
-      </Panel>
+      </ScrollArea>
     );
   },
 } satisfies Meta<typeof Calendar<"div">>;

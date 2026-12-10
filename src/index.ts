@@ -6,6 +6,12 @@ export type { BrandInput } from "./components/brand";
 export { Calendar, CalendarItem } from "./components/calendar";
 export type { CalendarInput, CalendarItemInput } from "./components/calendar";
 
+export { Card } from "./components/card";
+export type { CardInput } from "./components/card";
+
+export { Cover } from "./components/cover";
+export type { CoverInput } from "./components/cover";
+
 export { Frame } from "./components/frame";
 export type { FrameInput } from "./components/frame";
 
@@ -20,6 +26,7 @@ export type { NavMenuInput } from "./components/nav-menu";
 
 export { Page } from "./components/page";
 export type { PageInput } from "./components/page";
+
 export { PageHeader } from "./components/page-header";
 export type { PageHeaderInput } from "./components/page-header";
 
@@ -28,6 +35,18 @@ export type { PanelInput } from "./components/panel";
 
 export { Paper } from "./components/paper";
 export type { PaperInput } from "./components/paper";
+
+export { Poster } from "./components/poster";
+export type { PosterInput } from "./components/poster";
+
+export { Reading } from "./components/reading";
+export type { ReadingInput } from "./components/reading";
+
+export { Section } from "./components/section";
+export type { SectionInput } from "./components/section";
+
+export { SectionHeading } from "./components/section-heading";
+export type { SectionHeadingInput } from "./components/section-heading";
 
 export { constants } from "./constants";
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
-import { Box, Center, Container, Notification } from "@mantine/core";
+import { Notification } from "@mantine/core";
 
 const meta = {
   args: {
@@ -14,19 +14,7 @@ const meta = {
         withToolbar: true,
       },
     },
-    preview: {
-      layout: false,
-    },
   },
-  render: (input) => (
-    <Box h="100%" px="xl" py="xl" w="100%">
-      <Container h="100%" w="100%">
-        <Center>
-          <Notification {...input} />
-        </Center>
-      </Container>
-    </Box>
-  ),
   tags: ["!autodocs", "!dev", "!test"],
 } satisfies Meta<typeof Notification>;
 

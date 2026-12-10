@@ -1,0 +1,8 @@
+@layer radio-aktywne {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mantine-spacing-xl);
+    padding: calc(var(--mantine-spacing-xl) * 2) var(--mantine-spacing-xl);
+  }
+}

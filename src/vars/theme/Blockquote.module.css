@@ -1,0 +1,12 @@
+@layer radio-aktywne {
+  .root {
+    --blockquote-border: 0.5rem solid var(--bq-bd);
+
+    background-color: transparent;
+    font-size: var(--mantine-font-size-xl);
+    font-weight: 700;
+    line-height: var(--mantine-line-height-xl);
+    padding: var(--mantine-spacing-xs) 0 var(--mantine-spacing-xs)
+      var(--mantine-spacing-xl);
+  }
+}
