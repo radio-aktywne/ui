@@ -2,6 +2,7 @@
 
 import {
   AppShell as MantineAppShell,
+  Box as MantineBox,
   Group as MantineGroup,
 } from "@mantine/core";
 
@@ -14,6 +15,7 @@ import classes from "./styles.module.css";
 export function Frame({
   brand = <Brand href="/" />,
   children,
+  footer,
   navigation,
   ...input
 }: FrameInput) {
@@ -30,7 +32,17 @@ export function Frame({
           {navigation}
         </MantineGroup>
       </MantineAppShell.Header>
-      <MantineAppShell.Main>{children}</MantineAppShell.Main>
+      <MantineAppShell.Main
+        className={classes.main}
+        mod={{ footer: footer !== undefined }}
+      >
+        {children}
+        {footer !== undefined && (
+          <MantineBox className={classes.footer} component="footer">
+            {footer}
+          </MantineBox>
+        )}
+      </MantineAppShell.Main>
     </MantineAppShell>
   );
 }

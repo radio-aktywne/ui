@@ -7,7 +7,7 @@ import { Brand, Frame, NavMenu } from "../../src";
 const meta = {
   args: {
     brand: <Brand />,
-    children: <Text p="lg">Content</Text>,
+    children: <Text p="xl">Content</Text>,
     navigation: (
       <>
         <NavLink active={true} label="Label" />
@@ -35,3 +35,10 @@ type Story = StoryObj<typeof meta>;
 export default meta;
 
 export const Default = {} satisfies Story;
+
+export const Footer = {
+  args: {
+    footer: <Text variant="meta">Footer</Text>,
+    mode: "fixed",
+  },
+} satisfies Story;
