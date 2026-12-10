@@ -5,7 +5,6 @@ import { Box, Center, Container, Notification } from "@mantine/core";
 const meta = {
   args: {
     children: "Sample message",
-    title: "Sample title",
   },
   component: Notification,
   parameters: {

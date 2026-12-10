@@ -7,4 +7,22 @@
     line-height: var(--mantine-line-height-xs);
     text-transform: uppercase;
   }
+
+  .root[data-variant="meta"]:where(a, button) {
+    background: none;
+    border: 0;
+    color: var(--mantine-color-text);
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+
+    @mixin hover {
+      color: var(--mantine-primary-color-filled);
+    }
+  }
+
+  .root[data-variant="meta"]:where(a, button):focus-visible {
+    color: var(--mantine-primary-color-filled);
+    outline: none;
+  }
 }
