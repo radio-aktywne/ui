@@ -20,6 +20,7 @@ import {
   EmptyState,
   Fieldset,
   getThemeColor,
+  Image,
   Input,
   InputWrapper,
   Loader,
@@ -72,6 +73,7 @@ import dividerClasses from "./Divider.module.css";
 import drawerClasses from "./Drawer.module.css";
 import emptyStateClasses from "./EmptyState.module.css";
 import fieldsetClasses from "./Fieldset.module.css";
+import imageClasses from "./Image.module.css";
 import inputClasses from "./Input.module.css";
 import inputWrapperClasses from "./InputWrapper.module.css";
 import loaderClasses from "./Loader.module.css";
@@ -274,6 +276,12 @@ export const theme = createTheme({
 
       defaultProps: {
         variant: "unstyled",
+      },
+    }),
+
+    Image: Image.extend({
+      classNames: {
+        root: imageClasses.root,
       },
     }),
 
