@@ -32,10 +32,7 @@ export function Frame({
           {navigation}
         </MantineGroup>
       </MantineAppShell.Header>
-      <MantineAppShell.Main
-        className={classes.main}
-        mod={{ footer: footer !== undefined }}
-      >
+      <MantineAppShell.Main className={classes.main}>
         {children}
         {footer !== undefined && (
           <MantineBox className={classes.footer} component="footer">
