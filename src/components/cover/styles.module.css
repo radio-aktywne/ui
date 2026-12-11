@@ -1,6 +1,7 @@
 @layer radio-aktywne {
   .frame {
     aspect-ratio: var(--cover-ratio);
+    background-color: var(--mantine-color-default);
     display: flex;
     height: var(--cover-height, auto);
     overflow: hidden;
