@@ -48,6 +48,9 @@ export type { SectionInput } from "./components/section";
 export { SectionHeading } from "./components/section-heading";
 export type { SectionHeadingInput } from "./components/section-heading";
 
+export { Theme } from "./components/theme";
+export type { ThemeInput } from "./components/theme";
+
 export { constants } from "./constants";
 
 export { resolveCssVariables } from "./lib/resolve-css-variables";
