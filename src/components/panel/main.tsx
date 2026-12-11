@@ -37,7 +37,10 @@ export const Panel = createPolymorphicComponent<"div", BasePanelInput>(
         shadowColor={color}
         {...input}
       >
-        <Theme theme={{ primaryColor: color ?? theme.primaryColor }}>
+        <Theme
+          className={classes.content}
+          theme={{ primaryColor: color ?? theme.primaryColor }}
+        >
           <MantineGroup className={classes.header} wrap="nowrap">
             <MantineGroup gap="sm" wrap="nowrap">
               <MantineColorSwatch color={getThemeColor(color, theme)} />
