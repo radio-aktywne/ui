@@ -1,5 +1,5 @@
 @layer radio-aktywne {
-  .root[data-variant="meta"] {
+  .root:where([data-variant="meta"]) {
     color: var(--mantine-color-dimmed);
     font-size: var(--mantine-font-size-xs);
     font-weight: 600;
@@ -8,7 +8,7 @@
     text-transform: uppercase;
   }
 
-  .root[data-variant="meta"]:where(a, button) {
+  .root:where(a, button):where(:not([data-underline])) {
     background: none;
     border: 0;
     color: var(--mantine-color-text);
@@ -21,7 +21,7 @@
     }
   }
 
-  .root[data-variant="meta"]:where(a, button):focus-visible {
+  .root:where(a, button):where(:not([data-underline])):focus-visible {
     color: var(--mantine-primary-color-filled);
     outline: none;
   }
