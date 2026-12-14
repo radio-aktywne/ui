@@ -3,8 +3,6 @@
 import {
   createPolymorphicComponent,
   extractStyleProps,
-  getThemeColor,
-  Box as MantineBox,
   Stack as MantineStack,
   Text as MantineText,
   useMantineTheme,
@@ -13,6 +11,7 @@ import clsx from "clsx";
 
 import type { BaseCardInput, CardInput } from "./types";
 
+import { Theme } from "../theme";
 import classes from "./styles.module.css";
 
 /** Card with a cover and a title */
@@ -32,12 +31,10 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
     const { rest, styleProps } = extractStyleProps(input);
 
     return (
-      <MantineBox
+      <Theme
         className={clsx(classes.root, className)}
-        style={[
-          { "--mantine-color-shadow": color && getThemeColor(color, theme) },
-          style,
-        ]}
+        style={style}
+        theme={{ primaryColor: color ?? theme.primaryColor }}
         {...styleProps}
       >
         {cover}
@@ -54,7 +51,7 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
           </MantineText>
           {children}
         </MantineStack>
-      </MantineBox>
+      </Theme>
     );
   },
 );

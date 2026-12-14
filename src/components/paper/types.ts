@@ -7,8 +7,8 @@ import type {
 import type { ElementType } from "react";
 
 export type BasePaperInput = Omit<MantinePaperProps, "shadow"> & {
-  /** Color of the shadow */
-  shadowColor?: MantineColor;
+  /** Color of the paper */
+  color?: MantineColor;
 
   /** Size of the shadow */
   shadowSize?: keyof MantineShadowsValues;

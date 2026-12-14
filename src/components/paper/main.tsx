@@ -2,7 +2,6 @@
 
 import {
   createPolymorphicComponent,
-  getThemeColor,
   Paper as MantinePaper,
   useMantineTheme,
 } from "@mantine/core";
@@ -10,35 +9,27 @@ import clsx from "clsx";
 
 import type { BasePaperInput, PaperInput } from "./types";
 
+import { Theme } from "../theme";
 import classes from "./styles.module.css";
 
-/** Panel for displaying content */
+/** Surface with a border and an offset shadow */
 export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
   function Paper({
     className,
-    shadowColor,
+    color,
+    component,
     shadowSize = "md",
-    style,
     ...input
   }: PaperInput) {
     const theme = useMantineTheme();
 
     return (
-      <MantinePaper
+      <Theme
         className={clsx(classes.root, className)}
-        shadow={shadowSize}
-        style={[
-          {
-            "--mantine-color-shadow": getThemeColor(shadowColor, theme),
-            ...Object.fromEntries(
-              Object.entries(theme.shadows).map(([key, value]) => [
-                `--mantine-shadow-${key}`,
-                value,
-              ]),
-            ),
-          },
-          style,
-        ]}
+        renderRoot={(props) => (
+          <MantinePaper component={component} shadow={shadowSize} {...props} />
+        )}
+        theme={{ primaryColor: color ?? theme.primaryColor }}
         {...input}
       />
     );

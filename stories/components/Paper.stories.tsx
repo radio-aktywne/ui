@@ -12,7 +12,7 @@ const meta = {
     w: "100%",
   },
   argTypes: {
-    shadowColor: {
+    color: {
       control: "select",
       options: Object.keys(constants.theme.colors),
     },
@@ -24,7 +24,7 @@ const meta = {
   component: Paper,
   parameters: {
     controls: {
-      include: ["shadowColor", "shadowSize"],
+      include: ["color", "shadowSize"],
     },
   },
 } satisfies Meta<typeof Paper<"div">>;

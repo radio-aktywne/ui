@@ -5,7 +5,7 @@ import type { BasePaperInput } from "../paper/types";
 
 export type BasePanelInput = Omit<
   BasePaperInput,
-  "children" | "shadowColor" | "shadowSize" | "title"
+  "children" | "color" | "shadowSize" | "title"
 > & {
   /** Actions of the panel */
   actions?: ReactNode;

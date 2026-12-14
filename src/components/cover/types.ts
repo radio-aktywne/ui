@@ -9,7 +9,7 @@ export type CoverInput = Omit<BoxProps, "children"> & {
   /** Content filling the cover */
   children?: ReactNode;
 
-  /** Color of the shadow */
+  /** Color of the cover */
   color?: MantineColor;
 
   /** Aspect ratio of the cover */
