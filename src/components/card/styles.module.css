@@ -22,12 +22,12 @@
     }
 
     @mixin hover {
-      color: var(--mantine-color-shadow);
+      color: var(--mantine-primary-color-filled);
     }
   }
 
   .root .title:where(a, button):focus-visible {
-    color: var(--mantine-color-shadow);
+    color: var(--mantine-primary-color-filled);
     outline: none;
   }
 }

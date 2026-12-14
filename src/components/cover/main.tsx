@@ -1,14 +1,11 @@
 "use client";
 
-import {
-  getThemeColor,
-  Box as MantineBox,
-  useMantineTheme,
-} from "@mantine/core";
+import { Box as MantineBox, useMantineTheme } from "@mantine/core";
 import clsx from "clsx";
 
 import type { CoverInput } from "./types";
 
+import { Theme } from "../theme";
 import classes from "./styles.module.css";
 
 /** Frame with an offset shadow */
@@ -29,18 +26,18 @@ export function Cover({
   const variables = {
     "--cover-offset": offset,
     "--cover-ratio": ratio,
-    "--mantine-color-shadow": color && getThemeColor(color, theme),
   };
 
   return (
-    <MantineBox
+    <Theme
       className={clsx(classes.root, className)}
       style={[variables, style]}
+      theme={{ primaryColor: color ?? theme.primaryColor }}
       {...input}
     >
       <MantineBox className={classes.frame} style={{ boxShadow: shadow }}>
         {children}
       </MantineBox>
-    </MantineBox>
+    </Theme>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  getThemeColor,
   ColorSwatch as MantineColorSwatch,
   Group as MantineGroup,
   Title as MantineTitle,
@@ -9,6 +8,8 @@ import {
 } from "@mantine/core";
 
 import type { SectionHeadingInput } from "./types";
+
+import { Theme } from "../theme";
 
 /** Heading of a section, marked with a color */
 export function SectionHeading({
@@ -20,10 +21,16 @@ export function SectionHeading({
   const theme = useMantineTheme();
 
   return (
-    <MantineGroup justify="space-between" wrap="nowrap" {...input}>
+    <Theme
+      component={MantineGroup}
+      justify="space-between"
+      theme={{ primaryColor: color ?? theme.primaryColor }}
+      wrap="nowrap"
+      {...input}
+    >
       <MantineGroup gap="md" wrap="nowrap">
         <MantineColorSwatch
-          color={getThemeColor(color, theme)}
+          color="var(--mantine-primary-color-filled)"
           size="var(--mantine-spacing-lg)"
         />
         <MantineTitle lineClamp={1} order={2}>
@@ -35,6 +42,6 @@ export function SectionHeading({
           {actions}
         </MantineGroup>
       )}
-    </MantineGroup>
+    </Theme>
   );
 }

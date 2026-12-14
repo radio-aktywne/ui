@@ -2,19 +2,16 @@
 
 import {
   createPolymorphicComponent,
-  getThemeColor,
   Box as MantineBox,
   ColorSwatch as MantineColorSwatch,
   Group as MantineGroup,
   Title as MantineTitle,
-  useMantineTheme,
 } from "@mantine/core";
 import clsx from "clsx";
 
 import type { BasePanelInput, PanelInput } from "./types";
 
 import { Paper } from "../paper";
-import { Theme } from "../theme";
 import classes from "./styles.module.css";
 
 /** Panel with a header and content */
@@ -29,21 +26,12 @@ export const Panel = createPolymorphicComponent<"div", BasePanelInput>(
     tools,
     ...input
   }: PanelInput) {
-    const theme = useMantineTheme();
-
     return (
-      <Paper
-        className={clsx(classes.root, className)}
-        shadowColor={color}
-        {...input}
-      >
-        <Theme
-          className={classes.content}
-          theme={{ primaryColor: color ?? theme.primaryColor }}
-        >
+      <Paper className={clsx(classes.root, className)} color={color} {...input}>
+        <MantineBox className={classes.content}>
           <MantineGroup className={classes.header} wrap="nowrap">
             <MantineGroup gap="sm" wrap="nowrap">
-              <MantineColorSwatch color={getThemeColor(color, theme)} />
+              <MantineColorSwatch color="var(--mantine-primary-color-filled)" />
               <MantineTitle lineClamp={1} order={6}>
                 {title}
               </MantineTitle>
@@ -63,7 +51,7 @@ export const Panel = createPolymorphicComponent<"div", BasePanelInput>(
           {footer && (
             <MantineBox className={classes.footer}>{footer}</MantineBox>
           )}
-        </Theme>
+        </MantineBox>
       </Paper>
     );
   },
