@@ -17,7 +17,11 @@ const meta = {
         <Image alt="" src="https://picsum.photos/1200/800" />
       </Cover>
     ),
-    kicker: <Text variant="meta">Label</Text>,
+    kicker: (
+      <Text component="a" variant="meta">
+        Label
+      </Text>
+    ),
     title: "Title",
   },
   argTypes: {

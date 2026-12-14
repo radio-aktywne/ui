@@ -2,6 +2,7 @@
 
 import {
   createPolymorphicComponent,
+  extractStyleProps,
   getThemeColor,
   Box as MantineBox,
   Stack as MantineStack,
@@ -28,6 +29,7 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
     ...input
   }: CardInput) {
     const theme = useMantineTheme();
+    const { rest, styleProps } = extractStyleProps(input);
 
     return (
       <MantineBox
@@ -36,7 +38,7 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
           { "--mantine-color-shadow": color && getThemeColor(color, theme) },
           style,
         ]}
-        {...input}
+        {...styleProps}
       >
         {cover}
         <MantineStack gap="xs">
@@ -46,6 +48,7 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
             fw="bold"
             lineClamp={2}
             size={size}
+            {...rest}
           >
             {title}
           </MantineText>
