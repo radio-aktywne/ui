@@ -14,7 +14,14 @@
     border-bottom: 0.125rem solid var(--mantine-color-text);
     min-width: 12rem;
     padding-bottom: var(--mantine-spacing-sm);
+    position: relative;
     text-align: end;
+  }
+
+  .detail:not(:has(:is(a, button) ~ :is(a, button))) :is(a, button)::after {
+    content: "";
+    inset: 0;
+    position: absolute;
   }
 
   .details {

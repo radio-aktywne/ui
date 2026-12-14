@@ -17,8 +17,36 @@ const meta = {
       </>
     ),
     details: [
-      { label: "Label", value: "Value" },
-      { label: "Label", value: "Value" },
+      {
+        label: "Label",
+        value: (
+          <Text component="span" inherit={true}>
+            Value
+          </Text>
+        ),
+      },
+      {
+        label: "Label",
+        value: (
+          <Text component="a" inherit={true}>
+            Value
+          </Text>
+        ),
+      },
+      {
+        label: "Label",
+        value: (
+          <>
+            <Text component="a" inherit={true}>
+              Value
+            </Text>
+            {", "}
+            <Text component="a" inherit={true}>
+              Value
+            </Text>
+          </>
+        ),
+      },
     ],
   },
   component: Reading,
