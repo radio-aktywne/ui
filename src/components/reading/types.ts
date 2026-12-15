@@ -1,4 +1,4 @@
-import type { BoxProps } from "@mantine/core";
+import type { BoxProps, ElementProps } from "@mantine/core";
 import type { ReactNode } from "react";
 
 type Detail = {
@@ -9,13 +9,14 @@ type Detail = {
   value: ReactNode;
 };
 
-export type ReadingInput = Omit<BoxProps, "children"> & {
-  /** Content beside the text, on the right */
-  aside?: ReactNode;
+export type ReadingInput = ElementProps<"div"> &
+  Omit<BoxProps, "children"> & {
+    /** Content beside the text, on the right */
+    aside?: ReactNode;
 
-  /** Text to read */
-  children?: ReactNode;
+    /** Text to read */
+    children?: ReactNode;
 
-  /** Details beside the text, on the left */
-  details?: Detail[];
-};
+    /** Details beside the text, on the left */
+    details?: Detail[];
+  };
