@@ -1,0 +1,23 @@
+@layer radio-aktywne {
+  .root {
+    align-items: center;
+    box-shadow: inset 0 0 0 0.125rem currentcolor;
+    color: var(--mantine-color-dimmed);
+    display: flex;
+    font-size: calc(var(--player-controls-size) / 2);
+    grid-area: side;
+    height: var(--player-controls-size);
+    justify-content: center;
+    margin-left: var(--mantine-spacing-xl);
+    width: var(--player-controls-size);
+
+    @mixin hover {
+      color: var(--mantine-color-text);
+    }
+  }
+
+  .root:focus-visible {
+    color: var(--mantine-color-text);
+    outline: none;
+  }
+}

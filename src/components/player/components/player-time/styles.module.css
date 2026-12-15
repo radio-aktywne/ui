@@ -1,0 +1,6 @@
+@layer radio-aktywne {
+  .root {
+    grid-area: time;
+    margin-left: var(--mantine-spacing-xl);
+  }
+}

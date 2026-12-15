@@ -1,0 +1,13 @@
+@layer radio-aktywne {
+  .root {
+    align-items: center;
+    color: var(--mantine-primary-color-filled);
+    display: flex;
+    font-size: calc(var(--player-controls-size) / 2);
+    grid-area: side;
+    height: var(--player-controls-size);
+    justify-content: center;
+    margin-left: var(--mantine-spacing-xl);
+    width: var(--player-controls-size);
+  }
+}

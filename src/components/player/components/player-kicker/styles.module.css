@@ -1,0 +1,7 @@
+@layer radio-aktywne {
+  .root {
+    grid-area: kicker;
+    margin-left: var(--mantine-spacing-md);
+    min-width: 0;
+  }
+}

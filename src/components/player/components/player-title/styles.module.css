@@ -1,0 +1,12 @@
+@layer radio-aktywne {
+  .root {
+    font-family: var(--mantine-font-family-headings);
+    font-size: var(--mantine-h4-font-size);
+    font-weight: var(--mantine-h4-font-weight);
+    grid-area: title;
+    line-height: var(--mantine-h4-line-height);
+    margin-left: var(--mantine-spacing-md);
+    min-width: 0;
+    text-transform: uppercase;
+  }
+}

@@ -1,0 +1,7 @@
+@layer radio-aktywne {
+  .root {
+    grid-area: volume;
+    margin-left: var(--mantine-spacing-xs);
+    width: calc(var(--player-controls-size) * 2);
+  }
+}

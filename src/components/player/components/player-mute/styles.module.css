@@ -1,0 +1,6 @@
+@layer radio-aktywne {
+  .root {
+    grid-area: mute;
+    margin-left: var(--mantine-spacing-xl);
+  }
+}

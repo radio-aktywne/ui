@@ -36,6 +36,33 @@ export type { PanelInput } from "./components/panel";
 export { Paper } from "./components/paper";
 export type { PaperInput } from "./components/paper";
 
+export {
+  Player,
+  PlayerAction,
+  PlayerCover,
+  PlayerIndicator,
+  PlayerKicker,
+  PlayerMute,
+  PlayerProgress,
+  PlayerTime,
+  PlayerTitle,
+  PlayerToggle,
+  PlayerVolume,
+} from "./components/player";
+export type {
+  PlayerActionInput,
+  PlayerCoverInput,
+  PlayerIndicatorInput,
+  PlayerInput,
+  PlayerKickerInput,
+  PlayerMuteInput,
+  PlayerProgressInput,
+  PlayerTimeInput,
+  PlayerTitleInput,
+  PlayerToggleInput,
+  PlayerVolumeInput,
+} from "./components/player";
+
 export { Poster } from "./components/poster";
 export type { PosterInput } from "./components/poster";
 

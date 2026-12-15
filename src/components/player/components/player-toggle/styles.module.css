@@ -1,0 +1,6 @@
+@layer radio-aktywne {
+  .root {
+    font-size: calc(var(--player-controls-size) / 2);
+    grid-area: toggle;
+  }
+}
