@@ -16,7 +16,7 @@ const meta = {
     ratio: {
       control: "number",
     },
-    shadowSize: {
+    shadow: {
       control: "radio",
       options: ["xs", "sm", "md", "lg", "xl"],
     },
@@ -24,7 +24,7 @@ const meta = {
   component: Cover,
   parameters: {
     controls: {
-      include: ["color", "ratio", "shadowSize"],
+      include: ["color", "ratio", "shadow"],
     },
   },
   render: (input) => (

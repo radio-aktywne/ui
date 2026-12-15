@@ -14,14 +14,14 @@ export function Cover({
   className,
   color,
   ratio = 1,
-  shadowSize = "md",
+  shadow = "md",
   style,
   ...input
 }: CoverInput) {
   const theme = useMantineTheme();
 
-  const shadow = theme.shadows[shadowSize] ?? "";
-  const [offset] = shadow.split(" ");
+  const value = theme.shadows[shadow] ?? "";
+  const [offset] = value.split(" ");
 
   const variables = {
     "--cover-offset": offset,
@@ -35,7 +35,7 @@ export function Cover({
       theme={{ primaryColor: color ?? theme.primaryColor }}
       {...input}
     >
-      <MantineBox className={classes.frame} style={{ boxShadow: shadow }}>
+      <MantineBox className={classes.frame} style={{ boxShadow: value }}>
         {children}
       </MantineBox>
     </Theme>
