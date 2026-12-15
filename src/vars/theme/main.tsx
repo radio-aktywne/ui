@@ -42,6 +42,7 @@ import {
   Table,
   Text,
   Title,
+  Tooltip,
 } from "@mantine/core";
 import { CalendarHeader } from "@mantine/dates";
 import { Notifications } from "@mantine/notifications";
@@ -93,6 +94,7 @@ import switchClasses from "./Switch.module.css";
 import tableClasses from "./Table.module.css";
 import textClasses from "./Text.module.css";
 import titleClasses from "./Title.module.css";
+import tooltipClasses from "./Tooltip.module.css";
 
 export const theme = createTheme({
   autoContrast: constants.theme.autoContrast,
@@ -501,6 +503,12 @@ export const theme = createTheme({
     Title: Title.extend({
       classNames: {
         root: titleClasses.root,
+      },
+    }),
+
+    Tooltip: Tooltip.extend({
+      classNames: {
+        tooltip: tooltipClasses.tooltip,
       },
     }),
   },

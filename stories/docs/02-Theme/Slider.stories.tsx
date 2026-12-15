@@ -7,6 +7,7 @@ const meta = {
     defaultValue: 5,
     max: 10,
     min: 1,
+    mt: "xl",
     step: 1,
     w: "100%",
   },
