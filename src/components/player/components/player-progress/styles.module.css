@@ -1,0 +1,45 @@
+@layer radio-aktywne {
+  .bar {
+    inset-inline-start: calc(var(--slider-bar-offset) + var(--slider-size));
+    width: calc(var(--slider-bar-width) - 2 * var(--slider-size));
+  }
+
+  .label {
+    --player-progress-thumb: calc(
+      var(--player-progress-position) * (100cqw - var(--slider-thumb-size)) +
+        var(--slider-thumb-size) / 2
+    );
+
+    left: 50%;
+    translate: clamp(
+      -1 * var(--player-progress-thumb),
+      -50%,
+      100cqw - 100% - var(--player-progress-thumb)
+    );
+  }
+
+  .root {
+    container-type: inline-size;
+    grid-area: progress;
+    height: var(--slider-size);
+    margin: calc(-1 * var(--mantine-spacing-md))
+      calc(-1 * var(--mantine-spacing-xl)) var(--mantine-spacing-md);
+    padding-inline: 0;
+  }
+
+  .root .thumb {
+    transform: translate(calc(var(--player-progress-position) * -100%), -50%);
+  }
+
+  .track {
+    --slider-track-bg: var(--mantine-color-dark-6);
+
+    &::before {
+      inset-inline: 0;
+    }
+
+    &:where([data-disabled]) {
+      cursor: auto;
+    }
+  }
+}

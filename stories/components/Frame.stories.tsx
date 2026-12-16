@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Menu, NavLink, Text } from "@mantine/core";
 
-import { Brand, Frame, NavMenu } from "../../src";
+import { Brand, Frame, NavMenu, Player } from "../../src";
 
 const meta = {
   args: {
@@ -38,6 +38,22 @@ export const Default = {} satisfies Story;
 
 export const Footer = {
   args: {
+    footer: <Text variant="meta">Footer</Text>,
+    mode: "fixed",
+  },
+} satisfies Story;
+
+export const Dock = {
+  args: {
+    dock: (
+      <Player>
+        <Player.Toggle aria-label="Play" />
+        <Player.Kicker>
+          <Text variant="meta">Label</Text>
+        </Player.Kicker>
+        <Player.Title>Title</Player.Title>
+      </Player>
+    ),
     footer: <Text variant="meta">Footer</Text>,
     mode: "fixed",
   },

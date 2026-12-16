@@ -1,0 +1,20 @@
+@layer radio-aktywne {
+  .root {
+    --mantine-color-dimmed: var(--mantine-color-dark-2);
+    --mantine-color-text: var(--mantine-color-white);
+    --player-controls-size: 3.5rem;
+
+    align-items: center;
+    background-color: var(--mantine-color-black);
+    color: var(--mantine-color-text);
+    display: grid;
+    grid-template:
+      "progress progress progress progress progress progress progress" auto
+      "toggle cover . time mute volume side" minmax(0, 1fr)
+      "toggle cover kicker time mute volume side" auto
+      "toggle cover title time mute volume side" auto
+      "toggle cover . time mute volume side" minmax(0, 1fr)
+      / auto auto minmax(0, 1fr) auto auto auto auto;
+    padding: var(--mantine-spacing-md) var(--mantine-spacing-xl);
+  }
+}

@@ -15,6 +15,7 @@ import classes from "./styles.module.css";
 export function Frame({
   brand = <Brand href="/" />,
   children,
+  dock,
   footer,
   navigation,
   ...input
@@ -38,6 +39,9 @@ export function Frame({
           <MantineBox className={classes.footer} component="footer">
             {footer}
           </MantineBox>
+        )}
+        {dock !== undefined && (
+          <MantineBox className={classes.dock}>{dock}</MantineBox>
         )}
       </MantineAppShell.Main>
     </MantineAppShell>
