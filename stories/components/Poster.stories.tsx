@@ -34,7 +34,7 @@ export const Default = {} satisfies Story;
 export const Detail = {
   args: {
     cover: (
-      <Cover shadowSize="lg">
+      <Cover shadow="lg">
         <Image alt="" src="https://picsum.photos/1200/800" />
       </Cover>
     ),

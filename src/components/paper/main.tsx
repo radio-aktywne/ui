@@ -18,7 +18,7 @@ export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
     className,
     color,
     component,
-    shadowSize = "md",
+    shadow = "md",
     ...input
   }: PaperInput) {
     const theme = useMantineTheme();
@@ -27,7 +27,7 @@ export const Paper = createPolymorphicComponent<"div", BasePaperInput>(
       <Theme
         className={clsx(classes.root, className)}
         renderRoot={(props) => (
-          <MantinePaper component={component} shadow={shadowSize} {...props} />
+          <MantinePaper component={component} shadow={shadow} {...props} />
         )}
         theme={{ primaryColor: color ?? theme.primaryColor }}
         {...input}

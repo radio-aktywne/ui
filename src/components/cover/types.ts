@@ -18,5 +18,5 @@ export type CoverInput = ElementProps<"div", "color"> &
     ratio?: number;
 
     /** Size of the shadow */
-    shadowSize?: keyof MantineShadowsValues;
+    shadow?: keyof MantineShadowsValues;
   };

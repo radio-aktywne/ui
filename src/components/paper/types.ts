@@ -1,17 +1,13 @@
 import type {
   MantineColor,
   PaperProps as MantinePaperProps,
-  MantineShadowsValues,
   PolymorphicComponentProps,
 } from "@mantine/core";
 import type { ElementType } from "react";
 
-export type BasePaperInput = Omit<MantinePaperProps, "shadow"> & {
+export type BasePaperInput = MantinePaperProps & {
   /** Color of the paper */
   color?: MantineColor;
-
-  /** Size of the shadow */
-  shadowSize?: keyof MantineShadowsValues;
 };
 
 export type PaperInput<C extends ElementType = "div"> =

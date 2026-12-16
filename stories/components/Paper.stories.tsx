@@ -16,7 +16,7 @@ const meta = {
       control: "select",
       options: Object.keys(constants.theme.colors),
     },
-    shadowSize: {
+    shadow: {
       control: "radio",
       options: ["xs", "sm", "md", "lg", "xl"],
     },
@@ -24,7 +24,7 @@ const meta = {
   component: Paper,
   parameters: {
     controls: {
-      include: ["color", "shadowSize"],
+      include: ["color", "shadow"],
     },
   },
 } satisfies Meta<typeof Paper<"div">>;
