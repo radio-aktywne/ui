@@ -49,10 +49,10 @@ const meta = {
     return (
       <Player {...input} w="100%">
         <Player.Progress
-          aria-label="Progress"
           label={format}
           max={duration}
           onChange={setProgress}
+          thumbLabel="Progress"
           value={progress}
         />
         <Player.Toggle
@@ -78,8 +78,8 @@ const meta = {
           />
         </Tooltip>
         <Player.Volume
-          aria-label="Volume"
           onChange={handleVolumeChange}
+          thumbLabel="Volume"
           value={muted ? 0 : volume}
         />
         <Tooltip label="Label">

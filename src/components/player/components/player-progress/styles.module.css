@@ -2,6 +2,10 @@
   .bar {
     inset-inline-start: calc(var(--slider-bar-offset) + var(--slider-size));
     width: calc(var(--slider-bar-width) - 2 * var(--slider-size));
+
+    &:where([data-disabled]) {
+      background-color: var(--slider-color);
+    }
   }
 
   .label {
