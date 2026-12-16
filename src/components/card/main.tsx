@@ -3,6 +3,7 @@
 import {
   createPolymorphicComponent,
   extractStyleProps,
+  Box as MantineBox,
   Stack as MantineStack,
   Text as MantineText,
   useMantineTheme,
@@ -17,11 +18,13 @@ import classes from "./styles.module.css";
 /** Card with a cover and a title */
 export const Card = createPolymorphicComponent<"div", BaseCardInput>(
   function Card({
+    action,
     children,
     className,
     color,
     cover,
     kicker,
+    orientation = "vertical",
     size = "xl",
     style,
     title,
@@ -33,24 +36,28 @@ export const Card = createPolymorphicComponent<"div", BaseCardInput>(
     return (
       <Theme
         className={clsx(classes.root, className)}
+        mod={{ orientation: orientation }}
         style={style}
         theme={{ primaryColor: color ?? theme.primaryColor }}
         {...styleProps}
       >
-        {cover}
-        <MantineStack gap="xs">
-          {kicker}
-          <MantineText
-            className={classes.title}
-            fw="bold"
-            lineClamp={2}
-            size={size}
-            {...rest}
-          >
-            {title}
-          </MantineText>
-          {children}
-        </MantineStack>
+        {cover && <MantineBox className={classes.cover}>{cover}</MantineBox>}
+        <MantineBox className={classes.body}>
+          <MantineStack className={classes.content} gap="xs">
+            {kicker}
+            <MantineText
+              className={classes.title}
+              fw="bold"
+              lineClamp={{ horizontal: 1, vertical: 2 }[orientation]}
+              size={size}
+              {...rest}
+            >
+              {title}
+            </MantineText>
+            {children}
+          </MantineStack>
+          {action}
+        </MantineBox>
       </Theme>
     );
   },

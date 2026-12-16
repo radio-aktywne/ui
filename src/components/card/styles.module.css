@@ -1,9 +1,39 @@
 @layer radio-aktywne {
+  .body {
+    align-items: center;
+    display: flex;
+    gap: var(--card-gap);
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
   .root {
+    --card-gap: var(--mantine-spacing-md);
+
     display: flex;
     flex-direction: column;
-    gap: var(--mantine-spacing-md);
+    gap: var(--card-gap);
     position: relative;
+  }
+
+  .root[data-orientation="horizontal"] {
+    --card-gap: var(--mantine-spacing-xl);
+
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .root[data-orientation="horizontal"] .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .root[data-orientation="horizontal"] .cover {
+    flex: none;
+    width: calc(var(--mantine-spacing-xl) * 3);
   }
 
   .root :where(a, button):where(:not(.title)) {

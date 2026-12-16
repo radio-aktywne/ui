@@ -7,9 +7,8 @@
   }
 
   .footer {
-    border-top: 0.125rem solid var(--mantine-color-text);
     margin: auto var(--mantine-spacing-xl) 0;
-    padding-block: var(--mantine-spacing-md);
+    padding-bottom: var(--mantine-spacing-md);
   }
 
   .footer + .dock {
