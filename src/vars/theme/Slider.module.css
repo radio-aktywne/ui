@@ -1,7 +1,12 @@
 @layer radio-aktywne {
   .label {
+    background-color: var(--mantine-color-body);
+    border: 0.125rem solid var(--mantine-color-black);
+    bottom: calc(100% + var(--mantine-spacing-xs));
+    color: var(--mantine-color-black);
     font-size: var(--mantine-font-size-sm);
     padding: calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-xs);
+    top: auto;
   }
 
   .root {
@@ -10,5 +15,13 @@
 
   .thumb {
     box-shadow: none;
+  }
+
+  .thumb:where([data-dragging]) {
+    transform: translate(-50%, -50%);
+  }
+
+  :where([data-orientation="vertical"]) .thumb:where([data-dragging]) {
+    transform: translate(-50%, 50%);
   }
 }

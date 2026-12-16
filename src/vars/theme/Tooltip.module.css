@@ -1,0 +1,8 @@
+@layer radio-aktywne {
+  .tooltip {
+    --tooltip-bg: var(--mantine-color-body);
+    --tooltip-color: var(--mantine-color-text);
+
+    border: 0.125rem solid var(--tooltip-color);
+  }
+}
