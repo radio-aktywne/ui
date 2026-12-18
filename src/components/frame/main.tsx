@@ -3,7 +3,9 @@
 import {
   AppShell as MantineAppShell,
   Box as MantineBox,
+  Divider as MantineDivider,
   Group as MantineGroup,
+  Stack as MantineStack,
 } from "@mantine/core";
 
 import type { FrameInput } from "./types";
@@ -36,9 +38,10 @@ export function Frame({
       <MantineAppShell.Main className={classes.main}>
         {children}
         {footer !== undefined && (
-          <MantineBox className={classes.footer} component="footer">
+          <MantineStack className={classes.footer} component="footer" gap="md">
+            <MantineDivider variant="strong" />
             {footer}
-          </MantineBox>
+          </MantineStack>
         )}
         {dock !== undefined && (
           <MantineBox className={classes.dock}>{dock}</MantineBox>

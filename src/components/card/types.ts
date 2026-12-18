@@ -7,6 +7,9 @@ import type {
 import type { ElementType, ReactNode } from "react";
 
 export type BaseCardInput = Omit<BoxProps, "children"> & {
+  /** Control next to the content */
+  action?: ReactNode;
+
   /** Content below the title */
   children?: ReactNode;
 
@@ -18,6 +21,9 @@ export type BaseCardInput = Omit<BoxProps, "children"> & {
 
   /** Label above the title */
   kicker?: ReactNode;
+
+  /** Direction in which the parts are laid out */
+  orientation?: "horizontal" | "vertical";
 
   /** Size of the title */
   size?: MantineSize;

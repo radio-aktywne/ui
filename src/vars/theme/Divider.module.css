@@ -2,4 +2,9 @@
   .root {
     --divider-color: var(--mantine-color-default-border);
   }
+
+  .root:where([data-variant="strong"]) {
+    --divider-color: var(--mantine-color-text);
+    --divider-size: 0.125rem;
+  }
 }

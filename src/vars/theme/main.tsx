@@ -246,6 +246,11 @@ export const theme = createTheme({
       classNames: {
         root: dividerClasses.root,
       },
+
+      vars: (_, { variant }) => ({
+        label: {},
+        root: variant === "strong" ? { "--divider-border-style": "solid" } : {},
+      }),
     }),
 
     Drawer: Drawer.extend({

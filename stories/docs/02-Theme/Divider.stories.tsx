@@ -2,9 +2,11 @@ import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Divider } from "@mantine/core";
 
+import { Variants } from "../../utils/Variants";
+
 const meta = {
   args: {
-    w: "100%",
+    w: "20rem",
   },
   component: Divider,
   parameters: {
@@ -15,6 +17,16 @@ const meta = {
       },
     },
   },
+  render: (input) => (
+    <Variants
+      component={Divider}
+      property="variant"
+      rest={input}
+      values={(["dashed", "dotted", "solid", "strong"] as const).map(
+        (variant) => ({ label: variant, value: variant }),
+      )}
+    />
+  ),
   tags: ["!autodocs", "!dev", "!test"],
 } satisfies Meta<typeof Divider>;
 
