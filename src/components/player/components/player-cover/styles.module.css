@@ -1,6 +1,7 @@
 @layer radio-aktywne {
   .root {
     align-items: center;
+    animation: rise 0.5s;
     background-color: var(--mantine-color-dark-6);
     color: var(--mantine-color-dimmed);
     display: flex;
@@ -15,6 +16,17 @@
     & > :where(:not(svg)) {
       height: 100%;
       width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
     }
   }
 }

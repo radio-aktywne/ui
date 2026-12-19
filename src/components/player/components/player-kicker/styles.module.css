@@ -1,7 +1,19 @@
 @layer radio-aktywne {
   .root {
+    animation: rise 0.5s;
     grid-area: kicker;
     margin-left: var(--mantine-spacing-md);
     min-width: 0;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
   }
 }

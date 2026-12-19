@@ -8,4 +8,7 @@ export type PosterInput = ElementProps<"div"> &
 
     /** Cover of the poster */
     cover?: ReactNode;
+
+    /** Size of the cover */
+    size?: "lg" | "sm";
   };

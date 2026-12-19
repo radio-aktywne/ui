@@ -9,5 +9,9 @@
     justify-content: center;
     margin-left: var(--mantine-spacing-xl);
     width: var(--player-controls-size);
+
+    &:where([data-disabled]) {
+      color: var(--mantine-color-dimmed);
+    }
   }
 }
