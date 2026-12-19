@@ -97,3 +97,48 @@ type Story = StoryObj<typeof meta>;
 export default meta;
 
 export const Default = {} satisfies Story;
+
+export const Loading = {
+  render: function Render(input) {
+    const [muted, setMuted] = useState(false);
+    const [volume, setVolume] = useState(70);
+
+    const handleMute = useCallback(() => {
+      setMuted((value) => !value);
+    }, []);
+
+    const handleVolumeChange = useCallback((value: number) => {
+      setMuted(value === 0);
+      setVolume(value);
+    }, []);
+
+    return (
+      <Player {...input} w="100%">
+        <Player.Toggle aria-label="Play" loading={true} />
+        <Player.Kicker>
+          <Text truncate="end" variant="meta">
+            Label
+          </Text>
+        </Player.Kicker>
+        <Player.Title>Title</Player.Title>
+        <Tooltip label={muted ? "Unmute" : "Mute"}>
+          <Player.Mute
+            aria-label={muted ? "Unmute" : "Mute"}
+            muted={muted}
+            onClick={handleMute}
+          />
+        </Tooltip>
+        <Player.Volume
+          onChange={handleVolumeChange}
+          thumbLabel="Volume"
+          value={muted ? 0 : volume}
+        />
+        <Tooltip label="Label">
+          <Player.Indicator disabled={true}>
+            <TbBroadcast />
+          </Player.Indicator>
+        </Tooltip>
+      </Player>
+    );
+  },
+} satisfies Story;

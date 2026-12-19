@@ -39,4 +39,15 @@ export const Detail = {
       </Cover>
     ),
   },
+  argTypes: {
+    size: {
+      control: "radio",
+      options: ["lg", "sm"],
+    },
+  },
+  parameters: {
+    controls: {
+      include: ["size"],
+    },
+  },
 } satisfies Story;

@@ -11,6 +11,19 @@
       flex: 1;
       min-width: 0;
     }
+
+    &:has(
+      > :global(.mantine-active):active:not(
+          :disabled:not([data-loading]),
+          [data-disabled]:not([data-loading])
+        )
+    ) {
+      transform: translateY(calc(0.0625rem * var(--mantine-scale)));
+    }
+
+    & > :where(:global(.mantine-active):active) {
+      transform: none;
+    }
   }
 
   .root {
