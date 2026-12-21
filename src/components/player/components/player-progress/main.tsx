@@ -20,6 +20,7 @@ export function PlayerProgress({
   onChangeEnd,
   rate = 0,
   style,
+  timestamp,
   value,
   ...input
 }: PlayerProgressInput) {
@@ -52,28 +53,28 @@ export function PlayerProgress({
   );
 
   useLayoutEffect(() => {
-    if (
-      max <= min ||
-      position >= 1 ||
-      rate <= 0 ||
-      scrubbing ||
-      root.current === null
-    )
-      return;
+    if (max <= min || rate <= 0 || scrubbing || root.current === null) return;
+
+    const elapsed =
+      timestamp === undefined ? 0 : Math.max(0, Date.now() - timestamp) / 1000;
+    const start = clamp((current - min + elapsed * rate) / (max - min), 0, 1);
 
     const animation = root.current.animate(
-      [{ "--player-progress-position": 1 }],
+      [
+        { "--player-progress-position": start },
+        { "--player-progress-position": 1 },
+      ],
       {
-        duration: (((1 - position) * (max - min)) / rate) * 1000,
+        duration: (((1 - start) * (max - min)) / rate) * 1000,
         easing: "linear",
-        fill: "forwards",
+        fill: "both",
       },
     );
 
-    animation.startTime = document.timeline.currentTime;
+    animation.startTime = performance.now();
 
     return () => animation.cancel();
-  }, [max, min, position, rate, scrubbing]);
+  }, [current, max, min, rate, scrubbing, timestamp]);
 
   const variables = {
     "--player-progress-position": position,
