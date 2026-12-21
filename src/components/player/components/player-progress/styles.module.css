@@ -1,11 +1,12 @@
 @layer radio-aktywne {
   .bar {
+    background: linear-gradient(
+      to right,
+      var(--slider-color) calc(var(--player-progress-position) * 100% - 1px),
+      transparent calc(var(--player-progress-position) * 100%)
+    );
     inset-inline-start: calc(var(--slider-bar-offset) + var(--slider-size));
-    width: calc(var(--slider-bar-width) - 2 * var(--slider-size));
-
-    &:where([data-disabled]) {
-      background-color: var(--slider-color);
-    }
+    width: 100%;
   }
 
   .label {
@@ -37,7 +38,13 @@
   }
 
   .root .thumb {
-    transform: translate(calc(var(--player-progress-position) * -100%), -50%);
+    left: 0;
+    transform: translate(
+        calc(var(--player-progress-position) * (100cqw - 100%)),
+        -50%
+      )
+      rotate(0.3deg);
+    transition-property: box-shadow;
   }
 
   .track {
@@ -50,6 +57,12 @@
     &:where([data-disabled]) {
       cursor: auto;
     }
+  }
+
+  @property --player-progress-position {
+    inherits: true;
+    initial-value: 0;
+    syntax: "<number>";
   }
 
   @keyframes fade {
