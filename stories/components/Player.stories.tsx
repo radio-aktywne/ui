@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { Image, Text, Tooltip } from "@mantine/core";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TbBroadcast } from "react-icons/tb";
 
 import { constants, Player } from "../../src";
@@ -23,6 +23,7 @@ const meta = {
     const [muted, setMuted] = useState(false);
     const [playing, setPlaying] = useState(false);
     const [progress, setProgress] = useState(101);
+    const [seeking, setSeeking] = useState<number>();
     const [volume, setVolume] = useState(70);
 
     const duration = 252;
@@ -37,6 +38,11 @@ const meta = {
       setMuted((value) => !value);
     }, []);
 
+    const handleSeek = useCallback((value: number) => {
+      setProgress(value);
+      setSeeking(undefined);
+    }, []);
+
     const handleToggle = useCallback(() => {
       setPlaying((value) => !value);
     }, []);
@@ -46,14 +52,26 @@ const meta = {
       setVolume(value);
     }, []);
 
+    useEffect(() => {
+      if (!playing) return;
+
+      const interval = setInterval(() => {
+        setProgress((value) => Math.min(value + 1, duration));
+      }, 1000);
+
+      return () => clearInterval(interval);
+    }, [playing]);
+
     return (
       <Player {...input} w="100%">
         <Player.Progress
           label={format}
           max={duration}
-          onChange={setProgress}
+          onChange={setSeeking}
+          onChangeEnd={handleSeek}
+          rate={playing ? 1 : 0}
           thumbLabel="Progress"
-          value={progress}
+          value={seeking ?? progress}
         />
         <Player.Toggle
           aria-label={playing ? "Pause" : "Play"}
@@ -69,7 +87,7 @@ const meta = {
           </Text>
         </Player.Kicker>
         <Player.Title>The quick brown fox jumps over the lazy dog</Player.Title>
-        <Player.Time>{`${format(progress)} / ${format(duration)}`}</Player.Time>
+        <Player.Time>{`${format(seeking ?? progress)} / ${format(duration)}`}</Player.Time>
         <Tooltip label={muted ? "Unmute" : "Mute"}>
           <Player.Mute
             aria-label={muted ? "Unmute" : "Mute"}

@@ -4,6 +4,7 @@ import { Slider as MantineSlider } from "@mantine/core";
 import { useUncontrolled } from "@mantine/hooks";
 import clsx from "clsx";
 import { clamp } from "es-toolkit/math";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 import type { PlayerProgressInput } from "./types";
 
@@ -16,6 +17,8 @@ export function PlayerProgress({
   max = 100,
   min = 0,
   onChange,
+  onChangeEnd,
+  rate = 0,
   style,
   value,
   ...input
@@ -27,7 +30,50 @@ export function PlayerProgress({
     value,
   });
 
+  const [scrubbing, setScrubbing] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
   const position = max > min ? clamp((current - min) / (max - min), 0, 1) : 0;
+
+  const handleChange = useCallback(
+    (value: number) => {
+      setScrubbing(true);
+      setCurrent(value);
+    },
+    [setCurrent],
+  );
+
+  const handleChangeEnd = useCallback(
+    (value: number) => {
+      setScrubbing(false);
+      onChangeEnd?.(value);
+    },
+    [onChangeEnd],
+  );
+
+  useLayoutEffect(() => {
+    if (
+      max <= min ||
+      position >= 1 ||
+      rate <= 0 ||
+      scrubbing ||
+      root.current === null
+    )
+      return;
+
+    const animation = root.current.animate(
+      [{ "--player-progress-position": 1 }],
+      {
+        duration: (((1 - position) * (max - min)) / rate) * 1000,
+        easing: "linear",
+        fill: "forwards",
+      },
+    );
+
+    animation.startTime = document.timeline.currentTime;
+
+    return () => animation.cancel();
+  }, [max, min, position, rate, scrubbing]);
 
   const variables = {
     "--player-progress-position": position,
@@ -44,7 +90,9 @@ export function PlayerProgress({
       }}
       max={max}
       min={min}
-      onChange={setCurrent}
+      onChange={handleChange}
+      onChangeEnd={handleChangeEnd}
+      ref={root}
       size="sm"
       style={[variables, style]}
       value={current}
